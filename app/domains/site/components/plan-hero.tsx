@@ -18,6 +18,7 @@ import {
 	savePlan,
 } from "~/domains/site/lib/plan-selection";
 import { ChevronRightIcon } from "~/shared/components/icons";
+import { PlanBadge } from "~/shared/components/plan-badge";
 import { addToCart } from "~/shared/lib/cart";
 import { cn } from "~/shared/lib/utils";
 
@@ -99,11 +100,7 @@ export function PlanHero({ plan }: { plan: Plan }) {
 								<SectionEyebrow className="text-sm/5">
 									{plan.kicker}
 								</SectionEyebrow>
-								{plan.recommended && (
-									<span className="rounded-full bg-brand-green px-3 py-1 text-[0.6875rem] font-semibold tracking-[0.06em] text-brand-blue uppercase">
-										Plano recomendado
-									</span>
-								)}
+								{plan.recommended && <PlanBadge />}
 							</div>
 							<h1
 								id="pacote-titulo"

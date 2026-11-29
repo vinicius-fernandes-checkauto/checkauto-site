@@ -94,7 +94,7 @@ export function SiteHeader() {
 							<li key={to}>
 								<Link
 									to={to}
-									className="relative inline-flex min-h-11 items-center px-3 text-sm/5.5 font-medium whitespace-nowrap text-heading transition-colors after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-blue after:transition-transform hover:after:scale-x-100"
+									className="relative inline-flex min-h-11 items-center px-3 text-base/6 font-medium whitespace-nowrap text-heading transition-colors after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-blue after:transition-transform hover:after:scale-x-100"
 								>
 									{label}
 								</Link>

@@ -16,14 +16,17 @@ export function CheckautoLogo({
 	return (
 		<Link
 			to="/"
-			className="inline-flex min-h-10 w-fit shrink-0 items-center rounded-full"
+			className="inline-flex min-h-10 w-fit min-w-0 items-center rounded-full"
 		>
 			<img
 				src={variant === "white" ? logoWhite : logo}
 				alt="Página inicial da Checkauto"
 				width={800}
 				height={109}
-				className={cn("h-7 w-auto", className)}
+				className={cn(
+					"h-7 w-auto max-w-full object-contain object-left",
+					className,
+				)}
 			/>
 		</Link>
 	);

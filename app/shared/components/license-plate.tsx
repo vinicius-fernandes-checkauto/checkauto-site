@@ -1,25 +1,29 @@
+import type { ReactNode } from "react";
+
 import { cn } from "~/shared/lib/utils";
 
-export function LicensePlate({
-	plate,
-	className,
-}: {
-	plate: string;
+type LicensePlateProps = {
+	children: ReactNode;
 	className?: string;
-}) {
+};
+
+export function LicensePlate({ children, className }: LicensePlateProps) {
 	return (
 		<span
 			className={cn(
-				"flex flex-col overflow-hidden rounded-lg border-2 border-brand-blue-dark bg-white text-sm font-semibold tracking-[0.12em] text-brand-blue-dark",
+				"flex min-w-0 flex-col overflow-hidden rounded-sm border-2 border-brand-blue-dark bg-white text-brand-blue-dark",
 				className,
 			)}
 		>
-			<span className="flex justify-between gap-1.5 bg-brand-blue px-1.5 text-[0.375rem] tracking-[0.2em] text-white">
-				<span>BR</span>
-				<span>BRASIL</span>
-				<span />
+			<span
+				aria-hidden="true"
+				className="text-xs/none bg-brand-blue py-0.5 text-center font-semibold tracking-widest text-white"
+			>
+				BRASIL
 			</span>
-			<span className="px-2 pt-0.5 pb-1">{plate}</span>
+			<span className="flex min-h-0 flex-1 items-center justify-center px-2">
+				{children}
+			</span>
 		</span>
 	);
 }

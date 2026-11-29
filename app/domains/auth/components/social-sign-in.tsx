@@ -53,6 +53,7 @@ export function SocialSignIn({
 		(node: HTMLDivElement | null) => {
 			if (!node) return;
 			const button = document.createElement("div");
+			button.className = "w-full";
 			node.append(button);
 			renderGoogleButton(
 				button,

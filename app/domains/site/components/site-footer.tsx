@@ -26,7 +26,7 @@ const focusRing =
 	"outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 const linkClassName = cn(
-	"inline-flex min-h-11 items-center gap-2.5 rounded-md text-sm/5.5 text-muted-foreground transition-colors hover:text-foreground lg:min-h-9",
+	"inline-flex min-h-11 max-w-full min-w-0 items-center gap-2.5 rounded-md text-sm/5.5 wrap-anywhere text-muted-foreground transition-colors hover:text-foreground lg:min-h-9",
 	focusRing,
 );
 

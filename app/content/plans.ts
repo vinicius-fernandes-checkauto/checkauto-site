@@ -6,12 +6,14 @@ export const planFeatures = [
 	"Recall",
 	"Histórico de quilometragem",
 	"Indício de ocorrência",
-	"Gravame",
+	"Restrição por financiamento (gravame)",
 ] as const;
 
 export type PlanFeature = (typeof planFeatures)[number];
 
 export const sharedExtraInfoCount = 10;
+
+export const recommendedPlanLabel = "A mais consultada";
 
 export const PLAN_STORAGE_KEY = "checkauto:plan";
 
@@ -84,10 +86,10 @@ export const planInfoGroups: PlanInfoGroup[] = [
 					"IPVA, licenciamento e multas em aberto antes de você assumir a conta.",
 			},
 			{
-				name: "Gravame",
+				name: "Restrição por financiamento (gravame)",
 				description:
 					"Se há gravame registrado no veículo, o que pode restringir a transferência.",
-				requires: "Gravame",
+				requires: "Restrição por financiamento (gravame)",
 			},
 			{
 				name: "Roubo e furto",
@@ -164,25 +166,20 @@ export type Plan = {
 
 export const plans: Plan[] = [
 	{
-		id: "checkauto-standard",
-		name: "Checkauto Standard",
-		shortName: "Standard",
-		kicker: "Essencial",
-		price: "54,90",
-		description: "Informações necessárias para uma consulta segura.",
+		id: "checkauto-plus",
+		name: "Checkauto Plus",
+		shortName: "Plus",
+		kicker: "Mais completo",
+		price: "69,90",
+		description:
+			"A consulta mais completa e confiável, com informações exclusivas.",
 		longDescription:
-			"As informações necessárias para uma consulta segura, com tudo o que pode travar a compra ou a transferência.",
-		features: [
-			"Oferta em leilão",
-			"Roubo e furto",
-			"Restrições e bloqueios",
-			"Débitos e multas",
-			"Recall",
-			"Histórico de quilometragem",
-		],
-		infoCount: 15,
-		moreUrl: "/produto/checkauto-standard-150136",
-		detailsUrl: "/pacotes/checkauto-standard",
+			"A consulta mais completa e confiável, com todas as informações que a Checkauto oferece, inclusive gravame.",
+		features: [...planFeatures],
+		infoCount: 17,
+		moreUrl: "/produto/checkauto-plus-150134",
+		detailsUrl: "/pacotes/checkauto-plus",
+		recommended: true,
 	},
 	{
 		id: "checkauto-master",
@@ -208,20 +205,25 @@ export const plans: Plan[] = [
 		detailsUrl: "/pacotes/checkauto-master",
 	},
 	{
-		id: "checkauto-plus",
-		name: "Checkauto Plus",
-		shortName: "Plus",
-		kicker: "Mais completo",
-		price: "69,90",
-		description:
-			"A consulta mais completa e confiável, com informações exclusivas.",
+		id: "checkauto-standard",
+		name: "Checkauto Standard",
+		shortName: "Standard",
+		kicker: "Essencial",
+		price: "54,90",
+		description: "Informações necessárias para uma consulta segura.",
 		longDescription:
-			"A consulta mais completa e confiável, com todas as informações que a Checkauto oferece, inclusive gravame.",
-		features: [...planFeatures],
-		infoCount: 17,
-		moreUrl: "/produto/checkauto-plus-150134",
-		detailsUrl: "/pacotes/checkauto-plus",
-		recommended: true,
+			"As informações necessárias para uma consulta segura, com tudo o que pode travar a compra ou a transferência.",
+		features: [
+			"Oferta em leilão",
+			"Roubo e furto",
+			"Restrições e bloqueios",
+			"Débitos e multas",
+			"Recall",
+			"Histórico de quilometragem",
+		],
+		infoCount: 15,
+		moreUrl: "/produto/checkauto-standard-150136",
+		detailsUrl: "/pacotes/checkauto-standard",
 	},
 ];
 

@@ -16,6 +16,7 @@ import {
 	ChevronDownIcon,
 	MinusIcon,
 } from "~/shared/components/icons";
+import { PlanBadge } from "~/shared/components/plan-badge";
 import { Button } from "~/shared/components/ui/button";
 import { cn } from "~/shared/lib/utils";
 
@@ -107,14 +108,6 @@ const recommendedIndex = Math.max(
 	plans.findIndex((plan) => plan.recommended),
 );
 
-function RecommendedBadge() {
-	return (
-		<span className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 rounded-full bg-brand-green px-3 py-1 text-[0.6875rem] font-semibold tracking-[0.06em] whitespace-nowrap text-brand-blue uppercase">
-			Plano recomendado
-		</span>
-	);
-}
-
 function PlanSummary({ plan }: { plan: Plan }) {
 	return (
 		<div className="flex flex-col gap-4">
@@ -191,7 +184,9 @@ function PlanCard({
 				planTone(plan, index),
 			)}
 		>
-			{plan.recommended && <RecommendedBadge />}
+			{plan.recommended && (
+				<PlanBadge className="absolute -top-3 left-1/2 z-20 -translate-x-1/2" />
+			)}
 			<PlanSummary plan={plan} />
 			{children}
 			<SelectButton plan={plan} onSelect={onSelect} />
@@ -219,7 +214,9 @@ function PlanColumn({
 				planTone(plan, index),
 			)}
 		>
-			{plan.recommended && <RecommendedBadge />}
+			{plan.recommended && (
+				<PlanBadge className="absolute -top-3 left-1/2 z-20 -translate-x-1/2" />
+			)}
 			<div className="sticky top-[var(--plans-sticky-top,0px)] z-10 -mx-5 rounded-t-3xl bg-inherit px-5 pt-5 pb-4 group-data-recommended/plan:bg-navy-600">
 				<PlanSummary plan={plan} />
 			</div>

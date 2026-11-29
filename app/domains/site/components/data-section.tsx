@@ -75,7 +75,7 @@ const topics: Topic[] = [
 		id: "gravame",
 		position:
 			"xl:[@media(min-height:770px)]:top-[88%] xl:[@media(min-height:770px)]:right-[70.5%]",
-		title: "Informações de gravame",
+		title: "Restrição por financiamento (gravame)",
 		icon: LandmarkIcon,
 		description:
 			"Consulte se existe gravame registrado no veículo. Os registros do DETRAN mostram se o gravame está ativo ou baixado, o que ajuda a saber se a transferência de titularidade pode ser feita.",
@@ -185,7 +185,7 @@ export function DataSection() {
 						className="w-full mix-blend-multiply"
 					/>
 
-					<ul className="grid grid-cols-1 gap-x-3 gap-y-4 min-[360px]:grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:[@media(min-height:770px)]:block">
+					<ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11.5rem),1fr))] gap-x-3 gap-y-4 lg:grid-cols-2 xl:[@media(min-height:770px)]:block">
 						{topics.map(({ id, title, icon: Icon, position, reversed }) => {
 							const isOpen = openId === id;
 
@@ -211,7 +211,7 @@ export function DataSection() {
 										}}
 										onClick={() => setOpenId(isOpen ? null : id)}
 										className={cn(
-											"group flex min-h-12 w-full items-center gap-3 rounded-2xl text-left text-sm leading-snug font-medium text-muted-foreground transition-colors hover:text-heading aria-expanded:text-heading xl:[@media(min-height:770px)]:w-auto xl:[@media(min-height:770px)]:max-w-[15.3cqw] xl:[@media(min-height:770px)]:gap-[1.04cqw] xl:[@media(min-height:770px)]:text-[1.215cqw]",
+											"group flex min-h-12 w-full items-center gap-3 rounded-2xl text-left text-base leading-snug font-medium text-muted-foreground transition-colors hover:text-heading aria-expanded:text-heading xl:[@media(min-height:770px)]:w-auto xl:[@media(min-height:770px)]:max-w-[17.5cqw] xl:[@media(min-height:770px)]:gap-[1.04cqw] xl:[@media(min-height:770px)]:text-[1.389cqw]",
 											reversed &&
 												"xl:[@media(min-height:770px)]:flex-row-reverse xl:[@media(min-height:770px)]:text-right",
 										)}

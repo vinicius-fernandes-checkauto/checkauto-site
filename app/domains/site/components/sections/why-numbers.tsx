@@ -101,7 +101,7 @@ export function WhyNumbers() {
 					<li key={stat.highlight} className="flex gap-6">
 						<div
 							aria-hidden="true"
-							className="relative ml-2 h-36 w-13 shrink-0"
+							className="relative ml-2 h-36 w-13 shrink-0 lg:h-24"
 						>
 							<span className="absolute inset-0 rounded-2xl bg-brand-blue/6" />
 							<span
@@ -109,7 +109,7 @@ export function WhyNumbers() {
 								style={{ height: `${stat.fill}%` }}
 								className="absolute inset-x-0 bottom-0 rounded-2xl bg-brand-green"
 							/>
-							<span className="absolute top-3 -left-2 h-36 w-13 rounded-2xl border-2 border-brand-blue" />
+							<span className="absolute top-3 -left-2 h-36 w-13 rounded-2xl border-2 border-brand-blue lg:h-24" />
 						</div>
 						<div className="flex flex-col gap-3 pt-1">
 							<strong

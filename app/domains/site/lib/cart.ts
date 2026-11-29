@@ -12,7 +12,11 @@ export const demoCoupons: Record<string, number> = {
 };
 
 export function findPlan(planId: Plan["id"]) {
-	return plans.find((plan) => plan.id === planId) ?? plans[plans.length - 1];
+	return (
+		plans.find((plan) => plan.id === planId) ??
+		plans.find((plan) => plan.recommended) ??
+		plans[0]
+	);
 }
 
 export function priceToCents(price: string) {

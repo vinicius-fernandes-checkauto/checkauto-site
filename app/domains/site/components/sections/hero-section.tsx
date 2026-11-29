@@ -73,7 +73,7 @@ const features: Feature[] = [
 		y: 0.08,
 	},
 	{
-		title: "Gravame",
+		title: "Restrição por financiamento (gravame)",
 		description:
 			"Indica se há gravame registrado no veículo, o que pode impedir a transferência.",
 		icon: LockIcon,
@@ -106,12 +106,12 @@ const stats = [
 	},
 	{
 		value: "18%",
-		label: "das consultas mudam o preço",
+		label: "das consultas impactam no valor do veículo",
 		className: "bg-brand-green text-foreground",
 	},
 	{
 		value: "1 em 4",
-		label: "veículos consultados têm restrição",
+		label: "veículos apresentam alguma ocorrência",
 		className: "border border-border bg-card text-heading",
 	},
 ];
@@ -164,7 +164,7 @@ export function HeroSection() {
 		>
 			<Arc className="-top-48 -left-56 w-136 max-lg:hidden lg:-top-72 lg:-left-72 lg:w-200" />
 
-			<div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-10 pb-6 sm:px-8 lg:flex-1 lg:grid-cols-2 lg:pt-8 lg:pb-18 lg:[@media(max-height:620px)]:pb-6 lg:[@media(max-height:660px)]:pt-2 lg:[@media(min-height:621px)_and_(max-height:820px)]:pb-16 lg:[@media(min-height:661px)_and_(max-height:820px)]:pt-4">
+			<div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-10 pb-6 sm:px-8 lg:flex-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:pt-8 lg:pb-18 lg:[@media(max-height:620px)]:pb-6 lg:[@media(max-height:660px)]:pt-2 lg:[@media(min-height:621px)_and_(max-height:820px)]:pb-16 lg:[@media(min-height:661px)_and_(max-height:820px)]:pt-4">
 				<div className="relative z-10 flex min-w-0 flex-col gap-6 lg:gap-7 lg:[@media(max-height:660px)]:gap-2.5 lg:[@media(min-height:661px)_and_(max-height:760px)]:gap-3 lg:[@media(min-height:761px)_and_(max-height:820px)]:gap-4">
 					<p
 						className={cn(
@@ -197,12 +197,14 @@ export function HeroSection() {
 						style={{ animationDelay: "120ms" }}
 						className={cn(
 							enter,
-							"text-4xl/[1.12] font-normal tracking-tighter text-balance text-heading sm:text-[2.75rem]/[1.1] lg:[@media(max-height:660px)]:text-[2.25rem]/[1.1] lg:[@media(min-height:661px)_and_(max-height:760px)]:text-[2.5rem]/[1.1]",
+							"text-3xl/tight font-medium tracking-tight text-balance text-heading sm:text-4xl/tight xl:text-5xl/tight lg:[@media(max-height:660px)]:text-3xl/tight lg:[@media(min-height:661px)_and_(max-height:820px)]:text-4xl/tight",
 						)}
 					>
-						Antes de comprar, confira o{" "}
-						<span className="text-highlight">histórico completo</span> do
-						veículo.
+						Antes de comprar um veículo, tenha{" "}
+						<span className="text-highlight">
+							todas as informações necessárias
+						</span>{" "}
+						para uma decisão segura.
 					</h1>
 
 					<p
@@ -212,8 +214,8 @@ export function HeroSection() {
 							"max-w-[42ch] text-lg text-muted-foreground lg:[@media(max-height:660px)]:text-sm lg:[@media(min-height:661px)_and_(max-height:820px)]:text-base",
 						)}
 					>
-						Leilão, indício de ocorrência, roubo e furto, gravame e mais de 40
-						informações em um extrato só. Digite a placa e veja na hora.
+						Faça uma consulta Checkauto e receba, em instantes, o histórico
+						completo do veículo.
 					</p>
 
 					<div
@@ -233,21 +235,21 @@ export function HeroSection() {
 						style={{ animationDelay: "480ms" }}
 						className={cn(
 							enter,
-							"grid max-w-md auto-rows-fr grid-cols-3 gap-2.5",
+							"grid max-w-md auto-rows-fr grid-cols-3 gap-2 sm:gap-2.5",
 						)}
 					>
 						{stats.map(({ value, label, className }) => (
 							<li
 								key={value}
 								className={cn(
-									"flex min-h-32 flex-col justify-between gap-3 rounded-2xl p-3.5 sm:min-h-36 sm:p-4 lg:[@media(max-height:660px)]:min-h-20 lg:[@media(min-height:661px)_and_(max-height:760px)]:min-h-24 lg:[@media(min-height:761px)_and_(max-height:820px)]:min-h-28",
+									"flex min-h-32 flex-col justify-between gap-3 rounded-2xl p-3 sm:min-h-36 sm:p-4 lg:[@media(max-height:660px)]:min-h-20 lg:[@media(min-height:661px)_and_(max-height:760px)]:min-h-24 lg:[@media(min-height:761px)_and_(max-height:820px)]:min-h-28",
 									className,
 								)}
 							>
-								<strong className="text-[1.375rem]/none min-[400px]:text-2xl/none sm:text-3xl/none font-medium tracking-tighter whitespace-nowrap">
+								<strong className="text-xl/none min-[400px]:text-2xl/none sm:text-3xl/none font-medium tracking-tight whitespace-nowrap">
 									{value}
 								</strong>
-								<span className="text-xs/4 font-medium sm:text-[0.8125rem]/4.5">
+								<span className="text-xs/4 font-medium wrap-break-word sm:text-sm/5">
 									{label}
 								</span>
 							</li>

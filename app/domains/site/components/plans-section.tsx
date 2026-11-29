@@ -53,7 +53,9 @@ export function PlansSection() {
 						Escolha a consulta ideal para você.
 					</h2>
 					<p className="text-muted-foreground">
-						Todos os pacotes trazem {plans[0].infoCount} informações essenciais.
+						Todos os pacotes trazem{" "}
+						{Math.min(...plans.map((plan) => plan.infoCount))} informações
+						essenciais.
 					</p>
 				</div>
 

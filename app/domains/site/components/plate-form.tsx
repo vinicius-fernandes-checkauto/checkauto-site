@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { z } from "zod";
 
+import { LicensePlate } from "~/shared/components/license-plate";
 import { Button } from "~/shared/components/ui/button";
 import { cn } from "~/shared/lib/utils";
 import { withMask } from "~/shared/utils/form";
@@ -68,9 +69,6 @@ export function PlateForm({
 			onSubmit={handleSubmit(submit)}
 			className={cn("flex w-full max-w-lg flex-col gap-2", className)}
 		>
-			<label htmlFor={inputId} className="sr-only">
-				Placa do veículo
-			</label>
 			<div
 				className={cn(
 					"flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-1.5 sm:rounded-full sm:border sm:bg-card sm:p-1.5 sm:has-[input:focus-visible]:outline-3 sm:has-[input:focus-visible]:outline-offset-2 sm:has-[input:focus-visible]:outline-ring sm:has-[input:focus-visible]:outline-solid",
@@ -79,31 +77,37 @@ export function PlateForm({
 			>
 				<div
 					className={cn(
-						"flex min-h-16 min-w-0 flex-1 items-center gap-1.5 rounded-full border bg-card p-1.5 has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring has-[input:focus-visible]:outline-solid sm:min-h-0 sm:border-0 sm:bg-transparent sm:p-0 sm:has-[input:focus-visible]:outline-none",
+						"@container flex min-h-16 min-w-0 flex-1 items-center gap-1.5 rounded-full border bg-card p-1.5 has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring has-[input:focus-visible]:outline-solid sm:min-h-0 sm:border-0 sm:bg-transparent sm:p-0 sm:has-[input:focus-visible]:outline-none",
 						error ? "border-destructive" : "border-border",
 					)}
 				>
-					<span
-						aria-hidden="true"
-						className="flex size-12 shrink-0 flex-col items-center justify-center gap-1 rounded-full bg-navy-50 text-[0.6875rem] leading-none font-semibold tracking-wider text-heading"
+					<label
+						htmlFor={inputId}
+						className="max-w-24 shrink-0 pl-3 text-sm/4 font-medium text-heading @max-3xs:sr-only"
 					>
-						<span className="h-0.5 w-4 rounded-full bg-brand-blue" />
-						BR
-					</span>
-					<input
-						id={inputId}
-						type="text"
-						inputMode="text"
-						autoComplete="off"
-						autoCapitalize="characters"
-						spellCheck={false}
-						maxLength={8}
-						placeholder="Informe a placa do veículo"
-						{...withMask(register("plate"), normalizePlate)}
-						aria-invalid={error ? true : undefined}
-						aria-describedby={messageId}
-						className="h-12 min-w-0 flex-1 bg-transparent px-1 text-base/relaxed font-semibold tracking-[0.12em] text-heading uppercase outline-none placeholder:font-normal placeholder:tracking-normal placeholder:text-muted-foreground placeholder:normal-case focus-visible:outline-none"
-					/>
+						Informe a placa do veículo
+					</label>
+					<LicensePlate
+						className={cn(
+							"h-14 flex-1 has-[input:focus-visible]:border-highlight sm:h-12",
+							error && "border-destructive",
+						)}
+					>
+						<input
+							id={inputId}
+							type="text"
+							inputMode="text"
+							autoComplete="off"
+							autoCapitalize="characters"
+							spellCheck={false}
+							maxLength={8}
+							placeholder="ABC1D23"
+							{...withMask(register("plate"), normalizePlate)}
+							aria-invalid={error ? true : undefined}
+							aria-describedby={messageId}
+							className="text-xl/none w-full min-w-0 bg-transparent text-center font-semibold tracking-wider text-brand-blue-dark uppercase outline-none placeholder:text-brand-blue-dark/25 focus-visible:outline-none sm:tracking-widest"
+						/>
+					</LicensePlate>
 				</div>
 				<Button
 					type="submit"

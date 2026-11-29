@@ -15,6 +15,7 @@ import {
 	readPlanState,
 } from "~/domains/account/utils/new-query";
 import { ArrowRightIcon } from "~/shared/components/icons";
+import { PlanBadge } from "~/shared/components/plan-badge";
 import { Button } from "~/shared/components/ui/button";
 import { addToCart } from "~/shared/lib/cart";
 import { cn } from "~/shared/lib/utils";
@@ -66,9 +67,7 @@ export function NewQueryForm() {
 								className="relative flex cursor-pointer flex-col gap-3 rounded-2xl border border-border p-4 transition-colors hover:border-brand-blue/25 has-checked:border-primary has-checked:bg-brand-green/8 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
 							>
 								{plan.recommended && (
-									<span className="absolute -top-2.5 right-4 rounded-full bg-brand-green px-2.5 py-0.5 text-[0.625rem] font-semibold tracking-wider text-brand-blue uppercase">
-										Recomendado
-									</span>
+									<PlanBadge className="absolute -top-3 right-4" />
 								)}
 								<span className="flex items-start gap-3">
 									<input

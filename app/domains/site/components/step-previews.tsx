@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { plans } from "~/content/plans";
+import { LicensePlate } from "~/shared/components/license-plate";
 import { cn } from "~/shared/lib/utils";
 
 const PLATE = "ABC1D23";
@@ -61,22 +62,20 @@ export function PlateTypingPreview() {
 				checkauto.com.br
 			</p>
 			<div className="flex items-center gap-2 rounded-full border border-border bg-card p-1.5">
-				<span className="flex size-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-full bg-navy-50 text-[0.625rem] font-semibold tracking-wider">
-					<span className="h-0.5 w-3.5 rounded-full bg-secondary" />
-					BR
-				</span>
-				<span className="flex min-w-0 flex-1 items-center text-base font-semibold tracking-[0.14em]">
-					{typed === 0 ? (
-						<span className="truncate text-sm font-normal tracking-normal text-muted-foreground">
-							Informe a placa
-						</span>
-					) : (
-						PLATE.slice(0, typed)
-					)}
-					{!done && (
-						<span className="ml-0.5 h-5 w-0.5 animate-pulse bg-primary" />
-					)}
-				</span>
+				<LicensePlate className="h-11 flex-1">
+					<span className="text-base/none flex min-w-0 items-center font-semibold tracking-widest">
+						{typed === 0 ? (
+							<span className="truncate text-sm font-normal tracking-normal text-muted-foreground">
+								Informe a placa
+							</span>
+						) : (
+							PLATE.slice(0, typed)
+						)}
+						{!done && (
+							<span className="ml-0.5 h-4 w-0.5 animate-pulse bg-primary" />
+						)}
+					</span>
+				</LicensePlate>
 				<span
 					className={cn(
 						"flex h-10 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-transform duration-150",
@@ -100,6 +99,11 @@ export function PlateTypingPreview() {
 
 const plansTimeline = [900, 900, 2600];
 
+const recommendedPlan = Math.max(
+	0,
+	plans.findIndex((plan) => plan.recommended),
+);
+
 export function PlansPickingPreview() {
 	const selected = useLoop(plansTimeline);
 
@@ -114,7 +118,9 @@ export function PlansPickingPreview() {
 			</p>
 			<div className="grid grid-cols-3 gap-1.5">
 				{plans.map((plan, index) => {
-					const active = index === selected;
+					const active =
+						index ===
+						(recommendedPlan + plans.length - 1 - selected) % plans.length;
 
 					return (
 						<div
