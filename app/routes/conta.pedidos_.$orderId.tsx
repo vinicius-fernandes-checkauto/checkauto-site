@@ -6,7 +6,7 @@ import { getOrder } from "~/domains/account/services/account.service";
 import { Button } from "~/shared/components/ui/button";
 import { toApiError } from "~/shared/lib/api";
 
-import type { Route } from "./+types/conta.consultas_.$orderId";
+import type { Route } from "./+types/conta.pedidos_.$orderId";
 
 export const meta: Route.MetaFunction = () => [
 	{ title: "Pedido | Checkauto" },
@@ -68,7 +68,7 @@ export default function AccountOrder({ loaderData }: Route.ComponentProps) {
 				}
 				action={
 					<Button asChild variant="outline" size="sm">
-						<Link to="/conta/consultas">Voltar ao histórico</Link>
+						<Link to="/conta/pedidos">Voltar ao histórico</Link>
 					</Button>
 				}
 			/>

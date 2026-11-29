@@ -1,24 +1,28 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useNavigate } from "react-router";
 
+import { useCheckout } from "~/domains/account/hooks/use-checkout";
+import { signInPath } from "~/domains/auth/services/auth.service";
 import { AddPlateForm } from "~/domains/site/components/add-plate-form";
 import { CartItemRow } from "~/domains/site/components/cart-item";
 import { CartSummary } from "~/domains/site/components/cart-summary";
 import {
 	type AppliedCoupon,
-	type CartItem,
 	demoCoupons,
 	findPlan,
 	formatCents,
 	priceToCents,
-	readCartItem,
 } from "~/domains/site/lib/cart";
 import {
 	ChevronRightIcon,
+	LoaderCircleIcon,
 	ShoppingBagIcon,
 	TriangleAlertIcon,
 } from "~/shared/components/icons";
 import { Button } from "~/shared/components/ui/button";
+import { useCart } from "~/shared/hooks/use-cart";
+import { useSession } from "~/shared/hooks/use-session";
+import { addToCart, clearCart, setCart } from "~/shared/lib/cart";
 
 import type { Route } from "./+types/_site.carrinho";
 
@@ -27,19 +31,13 @@ export const meta: Route.MetaFunction = () => [
 	{ name: "robots", content: "noindex" },
 ];
 
-const initialItems: CartItem[] = [
-	{ plate: "ABC1D23", planId: "checkauto-plus" },
-	{ plate: "XYZ4E56", planId: "checkauto-master" },
-];
-
 const defaultPlanId = "checkauto-plus";
 
 export default function Cart() {
-	const location = useLocation();
-	const [items, setItems] = useState(() => {
-		const item = readCartItem(location.state);
-		return item ? [item] : initialItems;
-	});
+	const navigate = useNavigate();
+	const items = useCart();
+	const { status } = useSession();
+	const { pending, checkout } = useCheckout();
 	const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
 
 	const count = items.length;
@@ -57,8 +55,23 @@ export default function Cart() {
 			return "Essa placa já está no carrinho.";
 		}
 
-		setItems((current) => [...current, { plate, planId: defaultPlanId }]);
+		addToCart({ plate, planId: defaultPlanId });
 		return null;
+	}
+
+	const signedOut = status === "unauthenticated";
+	const checkoutLabel = pending
+		? "Abrindo pagamento…"
+		: signedOut
+			? "Entrar para finalizar"
+			: "Finalizar compra";
+
+	function finish() {
+		if (signedOut) {
+			navigate(signInPath("/carrinho"));
+			return;
+		}
+		void checkout(items);
 	}
 
 	function applyCoupon(code: string) {
@@ -108,7 +121,7 @@ export default function Cart() {
 								{count > 1 && (
 									<button
 										type="button"
-										onClick={() => setItems([])}
+										onClick={clearCart}
 										className="min-h-11 text-[0.8125rem] font-medium text-destructive hover:underline hover:underline-offset-4"
 									>
 										Remover tudo
@@ -137,8 +150,8 @@ export default function Cart() {
 											plate={item.plate}
 											planId={item.planId}
 											onRemove={() =>
-												setItems((current) =>
-													current.filter((entry) => entry.plate !== item.plate),
+												setCart(
+													items.filter((entry) => entry.plate !== item.plate),
 												)
 											}
 										/>
@@ -173,6 +186,9 @@ export default function Cart() {
 						coupon={coupon}
 						onApplyCoupon={applyCoupon}
 						onRemoveCoupon={() => setCoupon(null)}
+						checkoutLabel={checkoutLabel}
+						pending={pending}
+						onCheckout={finish}
 					/>
 				</div>
 
@@ -183,8 +199,17 @@ export default function Cart() {
 							R$ {formatCents(totalCents)}
 						</strong>
 					</p>
-					<Button type="button" disabled={count === 0} className="flex-1">
-						Finalizar compra
+					<Button
+						type="button"
+						disabled={count === 0 || pending || status === "loading"}
+						aria-busy={pending}
+						onClick={finish}
+						className="flex-1"
+					>
+						{pending && (
+							<LoaderCircleIcon aria-hidden="true" className="animate-spin" />
+						)}
+						{checkoutLabel}
 					</Button>
 				</div>
 			</div>

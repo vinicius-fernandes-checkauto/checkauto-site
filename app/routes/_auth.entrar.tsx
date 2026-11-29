@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useLocation } from "react-router";
+import { Navigate, useLocation, useSearchParams } from "react-router";
 
 import {
 	AuthHeading,
@@ -12,7 +12,10 @@ import {
 	GOOGLE_SIGN_IN_ID,
 	SocialSignIn,
 } from "~/domains/auth/components/social-sign-in";
-import { getGuestRedirect } from "~/domains/auth/services/auth.service";
+import {
+	getGuestRedirect,
+	RETURN_PARAM,
+} from "~/domains/auth/services/auth.service";
 import { readNotice } from "~/domains/auth/utils/notice";
 import { useSession } from "~/shared/hooks/use-session";
 
@@ -30,8 +33,10 @@ export const meta: Route.MetaFunction = () => [
 export default function SignIn() {
 	const location = useLocation();
 	const notice = readNotice(location.state);
+	const [searchParams] = useSearchParams();
+	const returnTo = searchParams.get(RETURN_PARAM);
 	const { data: session } = useSession();
-	const redirectTo = getGuestRedirect(session ?? null);
+	const redirectTo = getGuestRedirect(session ?? null, returnTo);
 	const [highlightGoogle, setHighlightGoogle] = useState(false);
 
 	if (redirectTo) return <Navigate to={redirectTo} replace />;
@@ -55,10 +60,15 @@ export default function SignIn() {
 				</p>
 			)}
 
-			<SocialSignIn action="Entrar" highlighted={highlightGoogle} />
+			<SocialSignIn
+				action="Entrar"
+				highlighted={highlightGoogle}
+				returnTo={returnTo}
+			/>
 
 			<SignInForm
 				defaultEmail={notice?.email}
+				returnTo={returnTo}
 				onGoogleAccount={() => {
 					setHighlightGoogle(true);
 					document

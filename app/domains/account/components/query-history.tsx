@@ -4,6 +4,7 @@ import { Link, useNavigation, useRevalidator } from "react-router";
 
 import { Pagination } from "~/domains/account/components/pagination";
 import { StatusBadge } from "~/domains/account/components/status-badge";
+import { useCheckout } from "~/domains/account/hooks/use-checkout";
 import { useQueryActions } from "~/domains/account/hooks/use-query-actions";
 import type {
 	QueryPage,
@@ -11,6 +12,7 @@ import type {
 } from "~/domains/account/types/account.types";
 import {
 	canOpenStatement,
+	canPay,
 	compactStatusLabel,
 	formatAmount,
 	isRunning,
@@ -137,8 +139,36 @@ function StatementButton({
 	);
 }
 
+type PayButtonProps = {
+	query: VehicleQuery;
+	paying: string | null;
+	onPay: (orderId: string) => void;
+};
+
+function PayButton({ query, paying, onPay }: PayButtonProps) {
+	const loading = paying === query.id;
+
+	return (
+		<Button
+			type="button"
+			size="sm"
+			disabled={paying !== null}
+			aria-busy={loading}
+			onClick={() => onPay(query.id)}
+		>
+			{loading && (
+				<LoaderCircleIcon aria-hidden="true" className="animate-spin" />
+			)}
+			{loading ? "Abrindo…" : "Pagar"}
+			<span className="sr-only"> o pedido da placa {query.plate}</span>
+		</Button>
+	);
+}
+
 type QueryActionsProps = {
 	query: VehicleQuery;
+	paying: string | null;
+	onPay: (orderId: string) => void;
 	requerying: boolean;
 	onRequery: (query: VehicleQuery) => void;
 	opening: string | null;
@@ -147,6 +177,8 @@ type QueryActionsProps = {
 
 function QueryActions({
 	query,
+	paying,
+	onPay,
 	requerying,
 	onRequery,
 	opening,
@@ -154,6 +186,9 @@ function QueryActions({
 }: QueryActionsProps) {
 	return (
 		<div className="flex items-center justify-end gap-2">
+			{canPay(query.status) && (
+				<PayButton query={query} paying={paying} onPay={onPay} />
+			)}
 			{(query.canRequery || query.requerying) && (
 				<RequeryButton
 					query={query}
@@ -199,7 +234,7 @@ function QueryStatusBadge({ query }: { query: VehicleQuery }) {
 function OrderNumberLink({ query }: { query: VehicleQuery }) {
 	return (
 		<Link
-			to={`/conta/consultas/${query.id}`}
+			to={`/conta/pedidos/${query.id}`}
 			className="font-medium text-muted-foreground tabular-nums underline-offset-4 transition-colors hover:text-heading hover:underline"
 		>
 			{query.number}
@@ -219,6 +254,7 @@ export function QueryHistory({ queries, total }: QueryPage) {
 	const { requerying, opening, requery, openStatement } = useQueryActions(() =>
 		revalidator.revalidate(),
 	);
+	const { paying, pay } = useCheckout();
 
 	const loading =
 		navigation.state === "loading" || revalidator.state === "loading";
@@ -419,6 +455,8 @@ export function QueryHistory({ queries, total }: QueryPage) {
 									<td className="py-2 pr-6">
 										<QueryActions
 											query={query}
+											paying={paying}
+											onPay={(orderId) => void pay(orderId)}
 											requerying={requerying !== null}
 											onRequery={requery}
 											opening={opening}
@@ -452,6 +490,8 @@ export function QueryHistory({ queries, total }: QueryPage) {
 								</div>
 								<QueryActions
 									query={query}
+									paying={paying}
+									onPay={(orderId) => void pay(orderId)}
 									requerying={requerying !== null}
 									onRequery={requery}
 									opening={opening}

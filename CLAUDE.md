@@ -10,11 +10,11 @@ Contexto, regras e critérios para qualquer IA (ou pessoa) que for mexer neste p
 
 Site público da **Checkauto** (grupo Forrisk): consulta de histórico veicular pela placa, vendida em pacotes (Standard, Master, Plus). O projeto é o **redesign** do site, com três áreas:
 
-| Área            | Rotas                                                                                                                      | Layout                 |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| Site público    | `/`, `/pacotes/:planId`, `/faq`, `/contato`, `/carrinho`, páginas institucionais e jurídicas                               | `app/routes/_site.tsx` |
-| Autenticação    | `/entrar`, `/cadastro`, `/completar-cadastro`, `/redefinir-senha`                                                          | `app/routes/_auth.tsx` |
-| Área do cliente | `/conta` (redireciona), `/conta/consultas`, `/conta/consultas/:orderId` (pedido), `/conta/meus-dados`, `/conta/transacoes` | `app/routes/conta.tsx` |
+| Área            | Rotas                                                                                                                  | Layout                 |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Site público    | `/`, `/pacotes/:planId`, `/faq`, `/contato`, `/carrinho`, páginas institucionais e jurídicas                           | `app/routes/_site.tsx` |
+| Autenticação    | `/entrar`, `/cadastro`, `/completar-cadastro`, `/redefinir-senha`                                                      | `app/routes/_auth.tsx` |
+| Área do cliente | `/conta` (redireciona), `/conta/pedidos`, `/conta/pedidos/:orderId` (pedido), `/conta/meus-dados`, `/conta/transacoes` | `app/routes/conta.tsx` |
 
 **Fase atual: interface pronta e integração com a API em andamento, começando pelo auth** (o que já está integrado fica no `PRODUCT.md` §5). O resto ainda usa dados de demonstração (`<domínio>.mock.ts` e `useState`). Ao entregar, diga quando a tela sugere um comportamento real que ainda não existe, como "Mensagem enviada".
 
@@ -96,7 +96,7 @@ O contrato da API do backend fica em `docs/api/`, e o fluxo e a arquitetura do a
 
 Rotas:
 
-- `app/routes.ts` usa `flatRoutes()`: a URL sai do **nome do arquivo**. Ponto vira `/`, `$` é parâmetro e o prefixo `_` cria um layout sem segmento na URL (`_site.faq.tsx` → `/faq`, dentro de `_site.tsx`; `conta.consultas.tsx` → `/conta/consultas`, dentro de `conta.tsx`).
+- `app/routes.ts` usa `flatRoutes()`: a URL sai do **nome do arquivo**. Ponto vira `/`, `$` é parâmetro e o prefixo `_` cria um layout sem segmento na URL (`_site.faq.tsx` → `/faq`, dentro de `_site.tsx`; `conta.pedidos.tsx` → `/conta/pedidos`, dentro de `conta.tsx`).
 - Página nova do site público: `_site.<nome>.tsx`. Rota com parâmetro precisa listar os caminhos no `prerender` de `react-router.config.ts`, senão não vira HTML.
 
 ### Camadas de um domínio

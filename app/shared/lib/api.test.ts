@@ -103,7 +103,7 @@ function cookieDocument() {
 
 beforeEach(() => {
 	vi.stubGlobal("window", {
-		location: { pathname: "/conta/consultas", search: "", replace },
+		location: { pathname: "/conta/pedidos", search: "", replace },
 		addEventListener: vi.fn(),
 		removeEventListener: vi.fn(),
 	});

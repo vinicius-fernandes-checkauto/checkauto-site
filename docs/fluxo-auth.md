@@ -161,7 +161,9 @@ flowchart TD
     F --> G["Cada chamada à API ainda é<br/>validada pelo backend"]
 ```
 
-O caminho inverso também vale: quem já está logado e abre `/entrar` ou `/cadastro` vai direto para `/conta`. Quem entra pelo Google sem cadastro só ganha sessão depois de concluir o `/completar-cadastro` (4.5).
+O caminho inverso também vale: quem já está logado e abre `/entrar` ou `/cadastro` vai direto para `/conta`.
+
+**Voltar depois do login:** `/entrar?voltar=/carrinho` leva de volta para o caminho pedido depois do login por e-mail ou Google (o carrinho usa isso no "Entrar para finalizar"). Só vale caminho do próprio site, começando com `/` e não com `//`; qualquer outro valor cai em `/conta`. Regra em `safeReturnPath` e `signInPath` (`auth.service.ts`). Quem entra pelo Google sem cadastro só ganha sessão depois de concluir o `/completar-cadastro` (4.5).
 
 A proteção no navegador só decide **qual tela mostrar**. Quem protege os dados de verdade é o backend, que exige o token em cada rota.
 
@@ -400,7 +402,7 @@ Rodada de 26/11/2026, com o site em `localhost:3000` e o backend no túnel ngrok
 | Item                                                                    | Resultado                                                                                                                                 |
 | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `/conta` sem sessão                                                     | ✅ vai para `/entrar`                                                                                                                     |
-| `/entrar` e `/cadastro` com sessão                                      | ✅ vão para `/conta/consultas`                                                                                                            |
+| `/entrar` e `/cadastro` com sessão                                      | ✅ vão para `/conta/pedidos` (ou para o `?voltar=`, se houver)                                                                            |
 | `/completar-cadastro` sem cadastro do Google pendente                   | ✅ vai para `/entrar`                                                                                                                     |
 | Validação de `/entrar`, `/cadastro` e `/redefinir-senha`                | ✅ envio vazio mostra os erros e foca o primeiro campo                                                                                    |
 | Contrato no cadastro                                                    | ✅ carrega a versão `2026-11` da API; o link "contrato vigente" abre o texto num painel que sobe de baixo, e "Li e aceito" marca o aceite |

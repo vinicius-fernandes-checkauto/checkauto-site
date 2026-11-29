@@ -33,11 +33,13 @@ const [privacyLink, termsLink] = legalNav;
 
 type SignInFormProps = {
 	defaultEmail?: string;
+	returnTo?: string | null;
 	onGoogleAccount?: () => void;
 };
 
 export function SignInForm({
 	defaultEmail = "",
+	returnTo,
 	onGoogleAccount,
 }: SignInFormProps) {
 	const form = useForm({
@@ -61,7 +63,7 @@ export function SignInForm({
 				password,
 				recaptchaV2Token: challenge.token ?? undefined,
 			});
-			navigate(redirectAfterSignIn(session), { replace: true });
+			navigate(redirectAfterSignIn(session, returnTo), { replace: true });
 		} catch (error) {
 			const { code, message } = toApiError(error);
 			if (challenge.active || code === "recaptcha_fallback_required") {

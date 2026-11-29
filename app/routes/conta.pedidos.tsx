@@ -7,7 +7,7 @@ import { loadQuerySearchParams } from "~/domains/account/utils/queries";
 import { Button } from "~/shared/components/ui/button";
 import { toApiError } from "~/shared/lib/api";
 
-import type { Route } from "./+types/conta.consultas";
+import type { Route } from "./+types/conta.pedidos";
 
 export const meta: Route.MetaFunction = () => [
 	{ title: "Histórico de consultas | Checkauto" },

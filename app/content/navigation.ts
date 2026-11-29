@@ -46,7 +46,7 @@ export const legalNav: NavLink[] = [
 
 export const accountNav = {
 	newQuery: { label: "Nova consulta", to: "/conta/nova-consulta" },
-	queries: { label: "Histórico de consultas", to: "/conta/consultas" },
+	queries: { label: "Histórico de consultas", to: "/conta/pedidos" },
 	transactions: { label: "Histórico de transações", to: "/conta/transacoes" },
 	plans: { label: "Pacotes", to: "/conta/pacotes" },
 	profile: { label: "Meus dados", to: "/conta/meus-dados" },

@@ -1,4 +1,7 @@
 import type {
+	CreatedOrder,
+	CreateOrderBody,
+	OrderCheckout,
 	OrderDetail,
 	OrderList,
 	OrderListParams,
@@ -9,6 +12,8 @@ import type {
 	WalletMovementList,
 } from "~/domains/account/types/account.types";
 import {
+	createdOrderSchema,
+	orderCheckoutSchema,
 	orderDetailSchema,
 	orderListSchema,
 	orderStatementSchema,
@@ -73,6 +78,24 @@ export async function getOrderStatement(orderId: string) {
 		orderStatementSchema,
 		data,
 		"Não foi possível ler o extrato. Tente novamente.",
+	);
+}
+
+export async function createOrder(body: CreateOrderBody) {
+	const { data } = await api.post<unknown>("/order/create/", body);
+	return parse<CreatedOrder>(
+		createdOrderSchema,
+		data,
+		"Não foi possível criar o pedido. Tente novamente.",
+	);
+}
+
+export async function checkoutOrder(id: string) {
+	const { data } = await api.post<unknown>(`/order/checkout/${id}/`, {});
+	return parse<OrderCheckout>(
+		orderCheckoutSchema,
+		data,
+		"Não foi possível abrir o pagamento. Tente novamente.",
 	);
 }
 

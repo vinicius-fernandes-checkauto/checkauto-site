@@ -143,6 +143,22 @@ export const orderStatementSchema = z.object({
 	download_url: z.string().nullish(),
 });
 
+export const createdOrderSchema = z.object({
+	id: z.coerce.string().min(1),
+});
+
+const checkoutUrl = z.string().nullish();
+
+export const orderCheckoutSchema = z
+	.object({
+		checkout_url: checkoutUrl,
+		url: checkoutUrl,
+		session_url: checkoutUrl,
+	})
+	.transform((checkout) => ({
+		url: checkout.checkout_url || checkout.url || checkout.session_url || null,
+	}));
+
 export const walletMovementSchema = z.object({
 	id: z.coerce.string().min(1),
 	type: z.string().nullish(),

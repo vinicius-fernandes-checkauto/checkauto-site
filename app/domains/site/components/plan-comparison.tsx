@@ -16,6 +16,7 @@ import {
 } from "~/domains/site/lib/plan-selection";
 import { MinusIcon } from "~/shared/components/icons";
 import { Button } from "~/shared/components/ui/button";
+import { addToCart } from "~/shared/lib/cart";
 import { cn } from "~/shared/lib/utils";
 
 export function PlanComparison({ plan }: { plan: Plan }) {
@@ -30,6 +31,7 @@ export function PlanComparison({ plan }: { plan: Plan }) {
 		} catch {}
 
 		if (plate) {
+			addToCart({ plate, planId });
 			navigate("/carrinho");
 			return;
 		}

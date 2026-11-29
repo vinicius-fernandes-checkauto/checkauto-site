@@ -1,6 +1,8 @@
 import * as accountApi from "~/domains/account/account.api";
 import type {
 	AccountProfile,
+	CheckoutItem,
+	CheckoutResult,
 	OrderView,
 	QueryFilters,
 	QueryPage,
@@ -151,6 +153,62 @@ export async function cancelOrder(orderId: string) {
 		}
 		throw apiError;
 	}
+}
+
+export async function payOrder(orderId: string) {
+	requireSession();
+	let url: string | null;
+	try {
+		url = (await accountApi.checkoutOrder(orderId)).url;
+	} catch (error) {
+		throw toOrderError(error);
+	}
+	if (!url) {
+		throw new ApiError(
+			"Não foi possível abrir o pagamento. Tente novamente.",
+			null,
+		);
+	}
+	return url;
+}
+
+export async function placeOrders(
+	items: CheckoutItem[],
+): Promise<CheckoutResult> {
+	requireSession();
+	if (items.length === 0) {
+		throw new ApiError("Seu carrinho está vazio.", null);
+	}
+	if (items.some((item) => !item.productId)) {
+		throw new ApiError(
+			"Um dos pacotes está indisponível no momento. Tente mais tarde.",
+			null,
+		);
+	}
+
+	const orderIds: string[] = [];
+	for (const item of items) {
+		try {
+			const order = await accountApi.createOrder({
+				plate: item.plate,
+				product_id: item.productId ?? "",
+			});
+			orderIds.push(order.id);
+		} catch (error) {
+			const apiError = toApiError(error);
+			if (orderIds.length === 0) throw apiError;
+			throw new ApiError(
+				`Criamos ${orderIds.length} de ${items.length} pedidos. A placa ${item.plate} não entrou: ${apiError.message}`,
+				apiError.status,
+				apiError.code,
+			);
+		}
+	}
+
+	if (orderIds.length > 1) return { kind: "orders", orderIds };
+
+	const [orderId] = orderIds;
+	return { kind: "payment", orderId, url: await payOrder(orderId) };
 }
 
 export async function requeryQuery(orderId: string) {

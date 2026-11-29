@@ -9,6 +9,7 @@ import { SectionEyebrow } from "~/domains/site/components/section-eyebrow";
 import { CheckIcon } from "~/shared/components/icons";
 import { PlansComparison } from "~/shared/components/plans-comparison";
 import { Button } from "~/shared/components/ui/button";
+import { addToCart } from "~/shared/lib/cart";
 
 function readPlate() {
 	try {
@@ -26,7 +27,9 @@ export function PlansSection() {
 			sessionStorage.setItem(PLAN_STORAGE_KEY, planId);
 		} catch {}
 
-		if (readPlate()) {
+		const plate = readPlate();
+		if (plate) {
+			addToCart({ plate, planId });
 			navigate("/carrinho");
 			return;
 		}

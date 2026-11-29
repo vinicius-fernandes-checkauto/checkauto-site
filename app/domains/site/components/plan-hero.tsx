@@ -18,6 +18,7 @@ import {
 	savePlan,
 } from "~/domains/site/lib/plan-selection";
 import { ChevronRightIcon } from "~/shared/components/icons";
+import { addToCart } from "~/shared/lib/cart";
 import { cn } from "~/shared/lib/utils";
 
 function PlanSwitcher({ current }: { current: Plan }) {
@@ -129,8 +130,9 @@ export function PlanHero({ plan }: { plan: Plan }) {
 						</div>
 						<PlateForm
 							inputId={PLAN_PLATE_INPUT_ID}
-							onSubmitted={() => {
+							onSubmitted={(plate) => {
 								savePlan(plan.id);
+								addToCart({ plate, planId: plan.id });
 								navigate("/carrinho");
 							}}
 						/>

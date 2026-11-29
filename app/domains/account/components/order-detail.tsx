@@ -5,11 +5,13 @@ import { toast } from "sonner";
 import { AccountSection } from "~/domains/account/components/account-section";
 import { PaymentCard } from "~/domains/account/components/payment-card";
 import { StatusBadge } from "~/domains/account/components/status-badge";
+import { useCheckout } from "~/domains/account/hooks/use-checkout";
 import { useQueryActions } from "~/domains/account/hooks/use-query-actions";
 import { cancelOrder } from "~/domains/account/services/account.service";
 import type { OrderView } from "~/domains/account/types/account.types";
 import {
 	canOpenStatement,
+	canPay,
 	isRunning,
 	statusTone,
 } from "~/domains/account/utils/queries";
@@ -40,7 +42,7 @@ const runningMessage: Partial<Record<OrderView["status"], string>> = {
 	created:
 		"Pedido criado. Assim que o pagamento for confirmado, a consulta começa.",
 	awaiting_payment:
-		"Aguardando a confirmação do pagamento. Esta página se atualiza sozinha.",
+		"Aguardando o pagamento. Se você acabou de pagar, a confirmação aparece aqui em instantes.",
 	paid: "Pagamento confirmado. A consulta vai começar em instantes.",
 	processing: "Consultando o veículo. Esta página se atualiza sozinha.",
 };
@@ -173,6 +175,7 @@ export function OrderDetail({ order }: { order: OrderView }) {
 	const { requerying, opening, requery, openStatement } = useQueryActions(() =>
 		revalidator.revalidate(),
 	);
+	const { paying, pay } = useCheckout();
 	const running = isRunning(order.status) || order.requerying;
 	const statement = canOpenStatement(order.status);
 
@@ -211,7 +214,29 @@ export function OrderDetail({ order }: { order: OrderView }) {
 						</p>
 					)}
 				</div>
-				{order.canCancel && <CancelOrderButton order={order} />}
+				{(canPay(order.status) || order.canCancel) && (
+					<div className="flex flex-col gap-2 sm:flex-row-reverse">
+						{canPay(order.status) && (
+							<Button
+								type="button"
+								size="sm"
+								disabled={paying !== null}
+								aria-busy={paying === order.id}
+								onClick={() => void pay(order.id)}
+								className="max-sm:w-full"
+							>
+								{paying === order.id && (
+									<LoaderCircleIcon
+										aria-hidden="true"
+										className="animate-spin"
+									/>
+								)}
+								{paying === order.id ? "Abrindo pagamento…" : "Pagar agora"}
+							</Button>
+						)}
+						{order.canCancel && <CancelOrderButton order={order} />}
+					</div>
+				)}
 			</div>
 
 			<div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]">

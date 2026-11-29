@@ -1,6 +1,8 @@
 import type { z } from "zod";
 
 import type {
+	createdOrderSchema,
+	orderCheckoutSchema,
 	orderDetailSchema,
 	orderListSchema,
 	orderStatementSchema,
@@ -121,6 +123,24 @@ export type QueryPage = {
 export type OrderList = z.infer<typeof orderListSchema>;
 export type OrderDetail = z.infer<typeof orderDetailSchema>;
 export type OrderStatement = z.infer<typeof orderStatementSchema>;
+
+export type CreatedOrder = z.infer<typeof createdOrderSchema>;
+
+export type OrderCheckout = z.output<typeof orderCheckoutSchema>;
+
+export type CreateOrderBody = {
+	plate: string;
+	product_id: string;
+};
+
+export type CheckoutItem = {
+	plate: string;
+	productId: string | null;
+};
+
+export type CheckoutResult =
+	| { kind: "payment"; orderId: string; url: string }
+	| { kind: "orders"; orderIds: string[] };
 
 export type OrderListParams = {
 	date_from: string;

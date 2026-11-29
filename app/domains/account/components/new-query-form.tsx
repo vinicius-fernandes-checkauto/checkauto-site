@@ -16,6 +16,7 @@ import {
 } from "~/domains/account/utils/new-query";
 import { ArrowRightIcon } from "~/shared/components/icons";
 import { Button } from "~/shared/components/ui/button";
+import { addToCart } from "~/shared/lib/cart";
 import { cn } from "~/shared/lib/utils";
 import { withMask } from "~/shared/utils/form";
 import { normalizePlate } from "~/shared/utils/plate";
@@ -41,7 +42,8 @@ export function NewQueryForm() {
 	const selected = plans.find((plan) => plan.id === watch("planId"));
 
 	function submit({ plate, planId }: NewQuery) {
-		navigate("/carrinho", { state: { cartItem: { plate, planId } } });
+		addToCart({ plate, planId });
+		navigate("/carrinho");
 	}
 
 	return (

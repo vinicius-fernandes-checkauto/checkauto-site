@@ -15,6 +15,7 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from "~/shared/components/ui/sheet";
+import { useCart } from "~/shared/hooks/use-cart";
 import { useScrolled } from "~/shared/hooks/use-scrolled";
 import { useSession } from "~/shared/hooks/use-session";
 import { cn } from "~/shared/lib/utils";
@@ -70,9 +71,8 @@ function MobileMenu({ signedIn }: { signedIn: boolean }) {
 	);
 }
 
-type SiteHeaderProps = { carCount?: number };
-
-export function SiteHeader({ carCount = 0 }: SiteHeaderProps) {
+export function SiteHeader() {
+	const cart = useCart();
 	const scrolled = useScrolled();
 	const { data: session, status } = useSession();
 
@@ -124,7 +124,7 @@ export function SiteHeader({ carCount = 0 }: SiteHeaderProps) {
 							<Link to="/entrar">Entrar</Link>
 						</Button>
 					)}
-					<HeaderCart count={carCount} />
+					<HeaderCart count={cart.length} />
 				</div>
 
 				<MobileMenu signedIn={status === "authenticated"} />

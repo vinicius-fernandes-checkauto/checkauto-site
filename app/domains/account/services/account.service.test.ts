@@ -11,6 +11,8 @@ import {
 	getQueries,
 	getStatementUrl,
 	getWallet,
+	payOrder,
+	placeOrders,
 	requeryQuery,
 	saveProfile,
 	toProfile,
@@ -25,6 +27,8 @@ vi.mock("~/domains/account/account.api", () => ({
 	listWalletMovements: vi.fn(),
 	requeryCall: vi.fn(),
 	cancelOrder: vi.fn(),
+	createOrder: vi.fn(),
+	checkoutOrder: vi.fn(),
 }));
 
 vi.mock("~/shared/lib/session", () => ({
@@ -423,6 +427,89 @@ describe("getWallet", () => {
 
 		await expect(getWallet(filters)).rejects.toThrow(
 			"Você não tem acesso ao histórico de saldo.",
+		);
+	});
+});
+
+describe("placeOrders", () => {
+	beforeEach(() => {
+		vi.mocked(accountApi.createOrder).mockReset();
+		vi.mocked(accountApi.checkoutOrder).mockReset();
+	});
+
+	it("com uma placa, cria o pedido e devolve o link do pagamento", async () => {
+		vi.mocked(accountApi.createOrder).mockResolvedValue({ id: "o1" });
+		vi.mocked(accountApi.checkoutOrder).mockResolvedValue({
+			url: "https://checkout.stripe.com/c/pay/cs_test",
+		});
+
+		expect(
+			await placeOrders([{ plate: "ABC1D23", productId: "prod_plus" }]),
+		).toEqual({
+			kind: "payment",
+			orderId: "o1",
+			url: "https://checkout.stripe.com/c/pay/cs_test",
+		});
+		expect(accountApi.createOrder).toHaveBeenCalledWith({
+			plate: "ABC1D23",
+			product_id: "prod_plus",
+		});
+		expect(accountApi.checkoutOrder).toHaveBeenCalledWith("o1");
+	});
+
+	it("com várias placas, cria um pedido por placa sem abrir o pagamento", async () => {
+		vi.mocked(accountApi.createOrder)
+			.mockResolvedValueOnce({ id: "o1" })
+			.mockResolvedValueOnce({ id: "o2" });
+
+		expect(
+			await placeOrders([
+				{ plate: "ABC1D23", productId: "prod_plus" },
+				{ plate: "XYZ4E56", productId: "prod_master" },
+			]),
+		).toEqual({ kind: "orders", orderIds: ["o1", "o2"] });
+		expect(accountApi.checkoutOrder).not.toHaveBeenCalled();
+	});
+
+	it("não chama a API sem o id do pacote", async () => {
+		await expect(
+			placeOrders([{ plate: "ABC1D23", productId: null }]),
+		).rejects.toThrow("Um dos pacotes está indisponível no momento.");
+		expect(accountApi.createOrder).not.toHaveBeenCalled();
+	});
+
+	it("avisa quando só parte dos pedidos foi criada", async () => {
+		vi.mocked(accountApi.createOrder)
+			.mockResolvedValueOnce({ id: "o1" })
+			.mockRejectedValueOnce(httpError(400));
+
+		await expect(
+			placeOrders([
+				{ plate: "ABC1D23", productId: "prod_plus" },
+				{ plate: "XYZ4E56", productId: "prod_master" },
+			]),
+		).rejects.toThrow("Criamos 1 de 2 pedidos. A placa XYZ4E56 não entrou");
+	});
+});
+
+describe("payOrder", () => {
+	it("sem link de pagamento, avisa o erro", async () => {
+		vi.mocked(accountApi.checkoutOrder).mockReset().mockResolvedValue({
+			url: null,
+		});
+
+		await expect(payOrder("o1")).rejects.toThrow(
+			"Não foi possível abrir o pagamento.",
+		);
+	});
+
+	it("explica o pedido de outra pessoa", async () => {
+		vi.mocked(accountApi.checkoutOrder)
+			.mockReset()
+			.mockRejectedValue(httpError(403));
+
+		await expect(payOrder("o1")).rejects.toThrow(
+			"Você não tem acesso a esse pedido.",
 		);
 	});
 });

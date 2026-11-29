@@ -213,16 +213,34 @@ export function canChangePassword(session: PublicSession | null) {
 	return session?.user.authProvider !== "google";
 }
 
-export function redirectAfterSignIn(_session: PublicSession) {
-	return authOptions.pages.home;
+export const RETURN_PARAM = "voltar";
+
+export function safeReturnPath(value: string | null | undefined) {
+	if (!value?.startsWith("/") || /^\/[/\\]/.test(value)) return null;
+	return value;
+}
+
+export function signInPath(returnTo: string) {
+	const params = new URLSearchParams({ [RETURN_PARAM]: returnTo });
+	return `${authOptions.pages.signIn}?${params}`;
+}
+
+export function redirectAfterSignIn(
+	_session: PublicSession,
+	returnTo?: string | null,
+) {
+	return safeReturnPath(returnTo) ?? authOptions.pages.home;
 }
 
 export function getAuthRedirect(session: PublicSession | null) {
 	return session ? null : authOptions.pages.signIn;
 }
 
-export function getGuestRedirect(session: PublicSession | null) {
-	return session ? redirectAfterSignIn(session) : null;
+export function getGuestRedirect(
+	session: PublicSession | null,
+	returnTo?: string | null,
+) {
+	return session ? redirectAfterSignIn(session, returnTo) : null;
 }
 
 export function getCompleteProfileRedirect(

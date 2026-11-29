@@ -33,8 +33,20 @@
 	],
 	"rewrites": [
 		{
-			"source": "/conta/consultas/:orderId",
+			"source": "/conta/pedidos/:orderId",
 			"destination": "/__spa-fallback.html"
+		}
+	],
+	"redirects": [
+		{
+			"source": "/conta/consultas",
+			"destination": "/conta/pedidos",
+			"permanent": true
+		},
+		{
+			"source": "/conta/consultas/:orderId",
+			"destination": "/conta/pedidos/:orderId",
+			"permanent": true
 		}
 	]
 }

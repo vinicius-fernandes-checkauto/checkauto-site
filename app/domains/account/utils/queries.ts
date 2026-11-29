@@ -194,6 +194,8 @@ export const isRunning = (status: QueryStatus) =>
 
 const cancellable: QueryStatus[] = ["created", "awaiting_payment"];
 
+export const canPay = (status: QueryStatus) => cancellable.includes(status);
+
 const groupLabels: Record<string, string> = {
 	order: "Pedido",
 	payment: "Pagamento",

@@ -16,11 +16,13 @@ export const GOOGLE_SIGN_IN_ID = "entrar-com-google";
 type SocialSignInProps = {
 	action: "Entrar" | "Criar conta";
 	highlighted?: boolean;
+	returnTo?: string | null;
 };
 
 export function SocialSignIn({
 	action,
 	highlighted = false,
+	returnTo,
 }: SocialSignInProps) {
 	const navigate = useNavigate();
 	const [error, setError] = useState<string | null>(null);
@@ -32,7 +34,7 @@ export function SocialSignIn({
 			setLoading(true);
 			try {
 				const session = await signIn("google", { idToken });
-				navigate(redirectAfterSignIn(session), { replace: true });
+				navigate(redirectAfterSignIn(session, returnTo), { replace: true });
 			} catch (cause) {
 				const { code, message } = toApiError(cause);
 				if (code === "google_signup_required") {
@@ -44,7 +46,7 @@ export function SocialSignIn({
 				setLoading(false);
 			}
 		},
-		[navigate],
+		[navigate, returnTo],
 	);
 
 	const mount = useCallback(

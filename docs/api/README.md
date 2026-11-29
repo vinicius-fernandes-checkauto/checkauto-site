@@ -78,14 +78,15 @@ O Swagger descreve só o acesso ("Perfil 4 vê e cria só os próprios pedidos; 
 - **Colunas:** Pedido (`#number`, em texto cinza de peso médio, com link para a página do pedido; o código da consulta fica só na página do pedido), Placa, Pacote, Valor, Data, Situação e ações.
 - **Situação:** o texto é o `status_label` do backend; a cor vem do `status`. Valores conhecidos: `created` (Criado), `awaiting_payment` (Aguardando pagamento), `paid` (Pago), `processing` (Em consulta), `completed` (Concluído), `completed_partial` (Concluído com informações parciais), `failed` (Falhou), `cancelled` (Cancelado), `expired` (Expirado). Um `status` desconhecido aparece neutro, com o `status_label` ou "Em análise".
 - **Atualização automática:** com algum pedido em `created`, `awaiting_payment`, `paid` ou `processing` na página, a lista é buscada de novo a cada 30 segundos (mesma regra do Corp).
-- **Página do pedido: `/conta/consultas/<id>`** (pedido do backend, 27/11/2026). O `<id>` é o `id` (UUID) do pedido, o mesmo que vai para a Stripe depois do `POST /order/create/`; o `number` é só o que aparece na tela ("Pedido #1042"). O backend redireciona o cliente para essa página depois do pagamento.
+- **Página do pedido: `/conta/pedidos/<id>`** (pedido do backend, 27/11/2026; a rota era `/conta/consultas` e mudou para seguir o nome do backend). O `<id>` é o `id` (UUID) do pedido, o mesmo que vai para a Stripe depois do `POST /order/create/`; o `number` é só o que aparece na tela ("Pedido #1042"). O backend redireciona o cliente para essa página depois do pagamento.
   - Mesmo esquema da página de pedido do Corp (`src/pages/Order/OrderDetail/`), sem o cartão do cliente (é a própria pessoa): cabeçalho com número, data e situação; cartão **Pagamento** desenhado conforme o método do último evento `payment_paid`: cartão de crédito (bandeira e final `last4`) ou Pix; sem pagamento, um cartão tracejado com o valor e "Pague até" (`expires_at`); cartão **Consulta** (placa, pacote, código, "Ver extrato" e "Reconsultar"); e **Histórico do pedido** numa coluna à direita no desktop (fixa ao rolar), com os `events` (rótulo, grupo e data, do mais recente para o mais antigo, terminando em "Início do pedido"; cada evento tem um marcador: check verde em sucesso, X vermelho em falha, cancelamento ou expiração, relógio âmbar em espera. A cor vem do `type` conhecido ou, se não houver, do `status_after` do evento; `payment_failed` com `reason: "divergence"` mostra "Valor cobrado não confere com o pedido").
   - **Cancelar pedido:** botão nos pedidos `created` e `awaiting_payment`, com confirmação. Chama `POST /order/cancel/{id}/`; o `409` vira "Esse pedido não pode mais ser cancelado." e a página recarrega.
   - Campos lidos do `GET /order/retrieve/{id}/`, além dos da lista: `expires_at`, `call.id` e `events[]` (`type`, `group`, `label`, `created_at`, `data.method`, `data.brand`, `data.last4`, `data.error_code`, `data.reason`). Fora do Swagger; vieram do Corp.
   - Enquanto o pedido está `created`, `awaiting_payment`, `paid` ou `processing`, mostra uma mensagem do momento ("aguardando a confirmação do pagamento", "consultando o veículo"…) e se atualiza a cada 5 segundos.
   - Erros: `403` "Você não tem acesso a esse pedido." e `404` "Pedido não encontrado." (sem "Tentar novamente"); outros erros têm "Tentar novamente".
   - Na lista, o número do pedido é um link para essa página.
-  - Como o site é estático, o `vercel.json` reescreve `/conta/consultas/:orderId` para `/__spa-fallback.html`; sem isso a Vercel responderia 404.
+  - Como o site é estático, o `vercel.json` reescreve `/conta/pedidos/:orderId` para `/__spa-fallback.html`; sem isso a Vercel responderia 404. Os endereços antigos `/conta/consultas` e `/conta/consultas/:orderId` redirecionam (301) para os novos.
+  - **Pagar agora:** nos pedidos `created` e `awaiting_payment`, ao lado de "Cancelar pedido" (e como "Pagar" na lista). Chama `POST /order/checkout/{id}/` e manda o cliente para o link devolvido. Enquanto o pedido aguarda pagamento, a página diz "Se você acabou de pagar, a confirmação aparece aqui em instantes." e se atualiza sozinha.
 - **Pedido → consulta:** a lista não traz a consulta. Para a reconsulta, o site busca `GET /order/retrieve/{id}/` e usa `call.id` e `call.status`. Sem `call`, mostra "Esse pedido ainda não tem consulta.".
 - **Erros:** `403` "Você não tem acesso a esse pedido.", `404` "Pedido não encontrado.". Falha ao carregar a lista mostra a mensagem com "Tentar novamente".
 
@@ -129,7 +130,22 @@ Integrado em 27/11/2026 (`/conta/transacoes`). É o "Histórico de Saldos" do Co
 - **Sinal e cor:** vêm do sinal de `amount`: positivo "+ R$" em verde, negativo "− R$" em vermelho, zero sem sinal. Sem `reason` e com `origin: "manual"`, mostra "Ajuste manual".
 - **Saldo do card:** `content.summary.balance`. Se não vier, o site usa o `balance` do usuário (`GET /user/retrieve/{id}/`). Sem nenhum dos dois, mostra "R$ 0,00".
 - **Erros:** `403` "Você não tem acesso ao histórico de saldo."; outros mostram a mensagem com "Tentar novamente".
-- **A conferir com dados reais:** se o `summary` vem para o perfil 4 e se o movimento traz referência ao pedido (para virar link para `/conta/consultas/<id>`).
+- **A conferir com dados reais:** se o `summary` vem para o perfil 4 e se o movimento traz referência ao pedido (para virar link para `/conta/pedidos/<id>`).
+
+### Compra: carrinho, `POST /order/create/` e `POST /order/checkout/{id}/` (27/11/2026, ⏳ sem contrato)
+
+O Swagger não descreve o corpo nem a resposta dessas duas rotas. A tela e o fluxo estão prontos, com os nomes de campo **supostos** isolados no `account.api.ts` e no `account.schema.ts`, para ajustar quando o backend confirmar.
+
+- **Carrinho:** fica no `sessionStorage` (`checkauto:cart`, em `app/shared/lib/cart.ts`), então sobrevive à ida para o login. Entram itens pela Nova consulta, pela página do pacote e pela seção de pacotes da home. Placa repetida troca o pacote em vez de duplicar. Os itens de demonstração saíram.
+- **Sem login:** o botão vira "Entrar para finalizar" e leva para `/entrar?voltar=/carrinho`. Depois do login (e-mail ou Google), o site volta para o carrinho. O `voltar` só aceita caminho do próprio site (`/…`, nunca `//…`).
+- **Com login, "Finalizar compra":**
+  1. Um `POST /order/create/` por placa, com o corpo suposto `{ plate, product_id }`. O `product_id` vem das variáveis `VITE_STRIPE_PRODUCT_*` (seção Stripe abaixo); sem a variável, o site avisa "Um dos pacotes está indisponível no momento" e não chama a API. Da resposta, o site lê só o `id`.
+  2. Com **uma** placa: `POST /order/checkout/{id}/` (sem corpo) e redireciona para o link da resposta. O site aceita `checkout_url`, `url` ou `session_url`; sem link, mostra "Não foi possível abrir o pagamento".
+  3. Com **várias** placas: como o checkout é por pedido, cria todos e leva para o histórico filtrado em "Aguardando pagamento", onde cada um tem "Pagar".
+  4. O carrinho é esvaziado quando os pedidos são criados. Se só parte deles for criada, a mensagem diz quantos entraram e qual placa falhou.
+- **Volta da Stripe:** o backend redireciona para `/conta/pedidos/<order_id>` (precisa trocar de `/conta/consultas`, embora o redirecionamento antigo funcione).
+- **Cupom:** continua de demonstração (`demoCoupons`) e **não** é enviado; não há rota de cupom no Swagger.
+- **A confirmar com o backend:** o corpo do `order/create` (nomes dos campos, se o pacote é o `prod_…` da Stripe ou o UUID do `Product`, se aceita várias placas num pedido e onde entra o cupom); a resposta do `order/checkout` (URL do Stripe Checkout ou `client_secret`); se as URLs de sucesso e cancelamento ficam no backend; se Pix e cartão saem do mesmo checkout.
 
 ### Situação da integração na área do cliente (26/11/2026)
 
@@ -142,6 +158,7 @@ Integrado em 27/11/2026 (`/conta/transacoes`). É o "Histórico de Saldos" do Co
 | Meus dados: e-mail de acesso                  | só leitura; não há rota de troca de e-mail no contrato                                                                                                         |
 | Histórico de consultas                        | integrado em 26/11/2026: lista, busca, período, itens por página, reconsulta e extrato em PDF. Lista conferida com dados reais; reconsulta e extrato ainda não |
 | Histórico de transações                       | integrado em 27/11/2026: saldo, movimentações da carteira, período e itens por página. Ainda não conferido com dados reais                                     |
+| Nova consulta, carrinho e pagamento           | fluxo pronto em 27/11/2026 (`order/create` e `order/checkout`), com o contrato suposto. Ainda não testado contra o backend                                     |
 
 ## Sessão no redesign
 
@@ -178,4 +195,4 @@ Cada pacote corresponde a um `product_id` da Stripe, em variáveis de ambiente (
 
 - Os nomes estão no `.env.example`; os valores ficam no `.env` local e na Vercel. Levam `VITE_` porque o `product_id` não é segredo.
 - `stripeProductId(planId)` em `app/shared/lib/stripe-products.ts` devolve o `product_id` do pacote (`checkauto-standard`, `checkauto-master`, `checkauto-plus`) ou `null` se a variável estiver vazia.
-- ⏳ Ainda não é usado em nenhuma tela. O backend explicou (27/11/2026) que o que vai para a Stripe é o `id` do pedido gerado no `POST /order/create/`; falta confirmar se o site ainda precisa desses `product_id` ou se a escolha do pacote vai só no corpo do pedido.
+- Usado no `POST /order/create/` como `product_id` (nome suposto; ver "Compra" acima). O que vai para a Stripe é o `id` do pedido. Os valores ainda estão vazios no `.env` local e não existem na Vercel.

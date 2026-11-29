@@ -9,6 +9,8 @@ import {
 	getCompleteProfileRedirect,
 	getGuestRedirect,
 	redirectAfterSignIn,
+	safeReturnPath,
+	signInPath,
 } from "./auth.service";
 
 function jwt(exp: number) {
@@ -64,6 +66,20 @@ describe("redirecionamentos", () => {
 		expect(getGuestRedirect(null)).toBeNull();
 		expect(getGuestRedirect(session)).toBe("/conta");
 		expect(redirectAfterSignIn(session)).toBe("/conta");
+	});
+
+	it("volta para a página pedida depois de entrar", () => {
+		expect(signInPath("/carrinho")).toBe("/entrar?voltar=%2Fcarrinho");
+		expect(redirectAfterSignIn(session, "/carrinho")).toBe("/carrinho");
+		expect(getGuestRedirect(session, "/carrinho")).toBe("/carrinho");
+	});
+
+	it("ignora endereço de outro site no voltar", () => {
+		expect(safeReturnPath("https://exemplo.com")).toBeNull();
+		expect(safeReturnPath("//exemplo.com")).toBeNull();
+		expect(safeReturnPath("/\\exemplo.com")).toBeNull();
+		expect(safeReturnPath("")).toBeNull();
+		expect(redirectAfterSignIn(session, "//exemplo.com")).toBe("/conta");
 	});
 
 	it("libera completar cadastro só com o cadastro do Google pendente", () => {

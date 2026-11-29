@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import { z } from "zod";
 
 import { type AppliedCoupon, formatCents } from "~/domains/site/lib/cart";
-import { LockIcon } from "~/shared/components/icons";
+import { LoaderCircleIcon, LockIcon } from "~/shared/components/icons";
 import { Button } from "~/shared/components/ui/button";
 import { cn } from "~/shared/lib/utils";
 
@@ -16,6 +16,9 @@ type CartSummaryProps = {
 	coupon: AppliedCoupon | null;
 	onApplyCoupon: (code: string) => string | null;
 	onRemoveCoupon: () => void;
+	checkoutLabel: string;
+	pending: boolean;
+	onCheckout: () => void;
 };
 
 function SummaryRow({
@@ -115,6 +118,9 @@ export function CartSummary({
 	coupon,
 	onApplyCoupon,
 	onRemoveCoupon,
+	checkoutLabel,
+	pending,
+	onCheckout,
 }: CartSummaryProps) {
 	return (
 		<aside
@@ -175,8 +181,16 @@ export function CartSummary({
 			</div>
 
 			<div className="flex flex-col gap-3 max-lg:hidden">
-				<Button type="button" disabled={count === 0}>
-					Finalizar compra
+				<Button
+					type="button"
+					disabled={count === 0 || pending}
+					aria-busy={pending}
+					onClick={onCheckout}
+				>
+					{pending && (
+						<LoaderCircleIcon aria-hidden="true" className="animate-spin" />
+					)}
+					{checkoutLabel}
 				</Button>
 				<Button variant="outline" asChild>
 					<Link to="/#pacotes">Continuar consultando</Link>
