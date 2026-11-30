@@ -60,6 +60,10 @@ describe("redirecionamentos", () => {
 	it("protege a conta", () => {
 		expect(getAuthRedirect(null)).toBe("/entrar");
 		expect(getAuthRedirect(session)).toBeNull();
+		expect(getAuthRedirect(null, "/conta/pedidos/abc")).toBe(
+			"/entrar?voltar=%2Fconta%2Fpedidos%2Fabc",
+		);
+		expect(getAuthRedirect(null, "//evil.com")).toBe("/entrar");
 	});
 
 	it("tira quem já entrou das telas de login", () => {

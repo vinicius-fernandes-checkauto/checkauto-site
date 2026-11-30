@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Checkauto Site — spec para IA
 
-Contexto, regras e critérios para qualquer IA (ou pessoa) que for mexer neste projeto. Leia inteiro antes da primeira alteração. Quando uma regra daqui conflitar com um hábito seu, vale a regra daqui. O contexto de produto (público, pacotes, jornadas, estado atual e voz) está no [`PRODUCT.md`](PRODUCT.md).
+Contexto, regras e critérios para qualquer IA (ou pessoa) que for mexer neste projeto. Leia inteiro antes da primeira alteração. Quando uma regra daqui conflitar com um hábito seu, vale a regra daqui.
 
 ## 1. O que é
 
@@ -16,7 +16,7 @@ Site público da **Checkauto** (grupo Forrisk): consulta de histórico veicular 
 | Autenticação    | `/entrar`, `/cadastro`, `/completar-cadastro`, `/redefinir-senha`                                                      | `app/routes/_auth.tsx` |
 | Área do cliente | `/conta` (redireciona), `/conta/pedidos`, `/conta/pedidos/:orderId` (pedido), `/conta/meus-dados`, `/conta/transacoes` | `app/routes/conta.tsx` |
 
-**Fase atual: interface pronta e integração com a API em andamento, começando pelo auth** (o que já está integrado fica no `PRODUCT.md` §5). O resto ainda usa dados de demonstração (`<domínio>.mock.ts` e `useState`). Ao entregar, diga quando a tela sugere um comportamento real que ainda não existe, como "Mensagem enviada".
+**Fase atual: interface pronta e integração com a API em andamento, começando pelo auth** (a situação de cada tela fica em `docs/api/README.md`, na seção "Situação da integração na área do cliente"). O resto ainda usa dados de demonstração (`<domínio>.mock.ts` e `useState`). Ao entregar, diga quando a tela sugere um comportamento real que ainda não existe, como "Mensagem enviada".
 
 ## 2. Stack
 

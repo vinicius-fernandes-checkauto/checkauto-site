@@ -12,9 +12,10 @@ import { getSession } from "~/shared/lib/session";
 
 import type { Route } from "./+types/conta";
 
-function requireSession() {
+function requireSession(request: Request) {
 	const session = getSession();
-	const redirectTo = getAuthRedirect(session);
+	const { pathname, search } = new URL(request.url);
+	const redirectTo = getAuthRedirect(session, `${pathname}${search}`);
 	if (!session || redirectTo) {
 		throw redirect(redirectTo ?? authOptions.pages.signIn);
 	}
@@ -22,13 +23,13 @@ function requireSession() {
 }
 
 export const clientMiddleware: Route.ClientMiddlewareFunction[] = [
-	() => {
-		requireSession();
+	({ request }) => {
+		requireSession(request);
 	},
 ];
 
-export function clientLoader() {
-	return { user: requireSession().user };
+export function clientLoader({ request }: Route.ClientLoaderArgs) {
+	return { user: requireSession(request).user };
 }
 
 export function HydrateFallback() {

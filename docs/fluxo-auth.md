@@ -163,7 +163,7 @@ flowchart TD
 
 O caminho inverso também vale: quem já está logado e abre `/entrar` ou `/cadastro` vai direto para `/conta`.
 
-**Voltar depois do login:** `/entrar?voltar=/carrinho` leva de volta para o caminho pedido depois do login por e-mail ou Google (o carrinho usa isso no "Entrar para finalizar"). Só vale caminho do próprio site, começando com `/` e não com `//`; qualquer outro valor cai em `/conta`. Regra em `safeReturnPath` e `signInPath` (`auth.service.ts`). Quem entra pelo Google sem cadastro só ganha sessão depois de concluir o `/completar-cadastro` (4.5).
+**Voltar depois do login:** `/entrar?voltar=/carrinho` leva de volta para o caminho pedido depois do login por e-mail ou Google (o carrinho usa isso no "Entrar para finalizar"). Só vale caminho do próprio site, começando com `/` e não com `//`; qualquer outro valor cai em `/conta`. Regra em `safeReturnPath` e `signInPath` (`auth.service.ts`). A área do cliente faz o mesmo: abrir uma página de `/conta` sem sessão leva para `/entrar?voltar=<caminho>` (`getAuthRedirect` recebe o caminho), então quem volta da Stripe sem sessão cai de novo no pedido depois de entrar. Quem entra pelo Google sem cadastro só ganha sessão depois de concluir o `/completar-cadastro` (4.5).
 
 A proteção no navegador só decide **qual tela mostrar**. Quem protege os dados de verdade é o backend, que exige o token em cada rota.
 

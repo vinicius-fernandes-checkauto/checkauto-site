@@ -4,8 +4,10 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { z } from "zod";
 
+import { PLAN_STORAGE_KEY, plans } from "~/content/plans";
 import { LicensePlate } from "~/shared/components/license-plate";
 import { Button } from "~/shared/components/ui/button";
+import { addToCart } from "~/shared/lib/cart";
 import { cn } from "~/shared/lib/utils";
 import { withMask } from "~/shared/utils/form";
 import { normalizePlate, plateSchema } from "~/shared/utils/plate";
@@ -15,6 +17,16 @@ const plateFormSchema = z.object({ plate: plateSchema });
 export const PLATE_STORAGE_KEY = "checkauto:plate";
 
 export const HERO_PLATE_INPUT_ID = "placa";
+
+function takeChosenPlan() {
+	try {
+		const planId = sessionStorage.getItem(PLAN_STORAGE_KEY);
+		sessionStorage.removeItem(PLAN_STORAGE_KEY);
+		return plans.some((plan) => plan.id === planId) ? planId : null;
+	} catch {
+		return null;
+	}
+}
 
 export function focusHeroPlateInput() {
 	const input = document.getElementById(HERO_PLATE_INPUT_ID);
@@ -57,6 +69,13 @@ export function PlateForm({
 
 		if (onSubmitted) {
 			onSubmitted(plate);
+			return;
+		}
+
+		const planId = takeChosenPlan();
+		if (planId) {
+			addToCart({ plate, planId });
+			navigate("/carrinho");
 			return;
 		}
 

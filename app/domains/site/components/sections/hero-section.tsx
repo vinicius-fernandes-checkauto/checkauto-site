@@ -8,7 +8,10 @@ import avatar4 from "~/assets/avatar-4.webp";
 import heroCarFront from "~/assets/hero-car-front.webp";
 import heroCarFront640 from "~/assets/hero-car-front-640.webp";
 import { Arc } from "~/domains/site/components/arc";
-import { PlateForm } from "~/domains/site/components/plate-form";
+import {
+	HERO_PLATE_INPUT_ID,
+	PlateForm,
+} from "~/domains/site/components/plate-form";
 import {
 	BanIcon,
 	FileTextIcon,
@@ -222,7 +225,7 @@ export function HeroSection() {
 						style={{ animationDelay: "360ms" }}
 						className={cn(enter, "flex flex-col")}
 					>
-						<PlateForm />
+						<PlateForm inputId={HERO_PLATE_INPUT_ID} />
 						<Link
 							to="/ainda-nao-tenho-placa"
 							className="-mt-1 inline-flex min-h-11 w-fit items-center self-center px-5 text-sm/5.5 font-medium text-heading underline decoration-1 underline-offset-4 hover:text-highlight hover:decoration-2 sm:self-start"

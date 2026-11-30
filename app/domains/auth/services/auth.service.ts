@@ -232,8 +232,13 @@ export function redirectAfterSignIn(
 	return safeReturnPath(returnTo) ?? authOptions.pages.home;
 }
 
-export function getAuthRedirect(session: PublicSession | null) {
-	return session ? null : authOptions.pages.signIn;
+export function getAuthRedirect(
+	session: PublicSession | null,
+	returnTo?: string | null,
+) {
+	if (session) return null;
+	const path = safeReturnPath(returnTo);
+	return path ? signInPath(path) : authOptions.pages.signIn;
 }
 
 export function getGuestRedirect(
