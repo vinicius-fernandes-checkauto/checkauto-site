@@ -98,7 +98,7 @@ function LegalSection({ section }: { section: LegalSectionContent }) {
 			>
 				{section.number}. {section.title}
 			</h2>
-			<div className="flex flex-col gap-4 text-[0.9375rem]/7 text-pretty text-foreground/85">
+			<div className="flex flex-col gap-4 text-base/7 text-pretty text-foreground/85">
 				{section.blocks.map((block, index) => (
 					<LegalBlockView
 						key={`${section.id}-${index.toString()}`}
@@ -125,7 +125,7 @@ function TableOfContents({
 						href={`#${section.id}`}
 						aria-current={active === section.id ? "location" : undefined}
 						className={cn(
-							"block py-1 text-[0.8125rem]/5 transition-colors hover:text-heading",
+							"block py-1 text-sm/5 transition-colors hover:text-heading",
 							active === section.id
 								? "font-medium text-heading"
 								: "text-muted-foreground",
@@ -164,7 +164,7 @@ function LegalHelp({ className }: { className?: string }) {
 				<li>
 					<a
 						href={`mailto:${contact.email}`}
-						className="flex min-h-11 items-center gap-2 text-[0.8125rem] wrap-anywhere hover:text-highlight"
+						className="flex min-h-11 items-center gap-2 text-sm wrap-anywhere hover:text-highlight"
 					>
 						<MailIcon
 							aria-hidden="true"
@@ -216,7 +216,7 @@ export function LegalDocument({
 						</details>
 					)}
 
-					<div className="flex flex-col gap-4 text-[0.9375rem]/7 text-pretty text-foreground/85">
+					<div className="flex flex-col gap-4 text-base/7 text-pretty text-foreground/85">
 						{content.intro.map(({ text, emphasis }) =>
 							emphasis ? (
 								<p
@@ -245,9 +245,7 @@ export function LegalDocument({
 								aria-label="Índice do documento"
 								className="flex flex-col gap-2"
 							>
-								<p className="text-[0.8125rem] font-medium text-heading">
-									Nesta página
-								</p>
+								<p className="text-sm font-medium text-heading">Nesta página</p>
 								<TableOfContents sections={content.sections} active={active} />
 							</nav>
 						)}

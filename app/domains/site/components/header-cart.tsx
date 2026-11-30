@@ -24,7 +24,7 @@ export function HeaderCart({ count = 0, className }: HeaderCartProps) {
 			<ShoppingBagIcon aria-hidden="true" className="size-5" />
 			<span
 				aria-hidden="true"
-				className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-card bg-primary px-1 text-[0.6875rem] leading-none font-semibold text-primary-foreground"
+				className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-card bg-primary px-1 text-xs leading-none font-semibold text-primary-foreground"
 			>
 				{badge}
 			</span>

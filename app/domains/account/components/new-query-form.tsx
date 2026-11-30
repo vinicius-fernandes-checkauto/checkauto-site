@@ -77,7 +77,7 @@ export function NewQueryForm() {
 										className="mt-1 size-4.5 shrink-0 accent-primary focus-visible:outline-none"
 									/>
 									<span className="flex min-w-0 flex-col gap-0.5">
-										<span className="text-[0.6875rem] font-semibold tracking-wider text-highlight uppercase">
+										<span className="text-xs font-semibold tracking-wider text-highlight uppercase">
 											{plan.kicker}
 										</span>
 										<span className="font-semibold text-heading">
@@ -114,7 +114,7 @@ export function NewQueryForm() {
 				<div className="flex max-w-md flex-col gap-1.5">
 					<label
 						htmlFor={plateId}
-						className="px-1 text-[0.8125rem] font-medium text-heading"
+						className="px-1 text-sm font-medium text-heading"
 					>
 						Placa do veículo
 					</label>
@@ -126,7 +126,7 @@ export function NewQueryForm() {
 					>
 						<span
 							aria-hidden="true"
-							className="flex size-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-full bg-navy-50 text-[0.625rem] leading-none font-semibold tracking-wider text-heading"
+							className="flex size-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-full bg-brand-blue/6 text-xs leading-none font-semibold tracking-wider text-heading"
 						>
 							<span className="h-0.5 w-3.5 rounded-full bg-brand-blue" />
 							BR
@@ -142,7 +142,7 @@ export function NewQueryForm() {
 							{...withMask(register("plate"), normalizePlate)}
 							aria-invalid={errors.plate ? true : undefined}
 							aria-describedby={errors.plate ? plateErrorId : undefined}
-							className="h-10 min-w-0 flex-1 bg-transparent px-1 text-base font-semibold tracking-[0.12em] text-heading uppercase outline-none placeholder:font-normal placeholder:text-muted-foreground focus-visible:outline-none"
+							className="h-10 min-w-0 flex-1 bg-transparent px-1 text-base font-semibold tracking-widest text-heading uppercase outline-none placeholder:font-normal placeholder:text-muted-foreground focus-visible:outline-none"
 						/>
 					</div>
 					{errors.plate && (

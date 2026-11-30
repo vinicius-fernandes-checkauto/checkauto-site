@@ -74,7 +74,7 @@ export function AccountSidebar({ user }: { user: AccountUser }) {
 						to="/"
 						replace
 						onClick={signOut}
-						className="flex h-11.5 items-center gap-3 rounded-full px-3.5 text-sm font-medium text-muted-foreground/80 transition-colors hover:bg-red-50 hover:text-destructive"
+						className="flex h-11.5 items-center gap-3 rounded-full px-3.5 text-sm font-medium text-muted-foreground/80 transition-colors hover:bg-destructive/10 hover:text-destructive"
 					>
 						<LogOutIcon aria-hidden="true" className="size-4.5" />
 						Sair

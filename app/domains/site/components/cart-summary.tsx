@@ -129,7 +129,7 @@ export function CartSummary({
 		>
 			<h2
 				id="resumo-titulo"
-				className="px-1 pb-1 text-2xl/8 font-semibold tracking-tight text-heading lg:text-[1.75rem]"
+				className="px-1 pb-1 text-2xl/8 font-semibold tracking-tight text-heading lg:text-3xl"
 			>
 				Resumo
 			</h2>
@@ -150,10 +150,8 @@ export function CartSummary({
 						className="text-highlight"
 					/>
 					<div className="flex items-baseline justify-between gap-3 border-t border-dashed border-border pt-3">
-						<dt className="text-[0.9375rem] font-semibold text-heading">
-							Total
-						</dt>
-						<dd className="text-[1.625rem] font-semibold tracking-tight text-heading">
+						<dt className="text-base font-semibold text-heading">Total</dt>
+						<dd className="text-2xl font-semibold tracking-tight text-heading">
 							<span className="mr-0.5 text-sm font-medium">R$</span>
 							{formatCents(subtotalCents - discountCents)}
 						</dd>

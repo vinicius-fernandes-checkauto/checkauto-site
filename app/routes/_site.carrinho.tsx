@@ -86,7 +86,7 @@ export default function Cart() {
 		<div className="bg-background">
 			<div className="mx-auto w-full max-w-7xl px-4 pt-2 sm:px-8 lg:pb-18">
 				<nav aria-label="Você está em">
-					<ol className="flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
+					<ol className="flex items-center gap-2 text-sm text-muted-foreground">
 						<li>
 							<Link to="/" className="transition-colors hover:text-heading">
 								Início
@@ -107,10 +107,10 @@ export default function Cart() {
 							<div className="flex items-center justify-between gap-4 px-4 pt-4.5 pb-3.5 sm:px-7 sm:pt-6 sm:pb-5">
 								<h1
 									id="carrinho-titulo"
-									className="flex items-start gap-1.5 text-2xl/8 font-semibold tracking-tight text-heading lg:text-[1.75rem]"
+									className="flex items-start gap-1.5 text-2xl/8 font-semibold tracking-tight text-heading lg:text-3xl"
 								>
 									Carrinho
-									<span className="text-[0.8125rem]/none mt-0.5 font-medium tracking-normal text-muted-foreground">
+									<span className="text-sm/none mt-0.5 font-medium tracking-normal text-muted-foreground">
 										<span className="sr-only">, </span>
 										{String(count).padStart(2, "0")}
 										<span className="sr-only">
@@ -122,7 +122,7 @@ export default function Cart() {
 									<button
 										type="button"
 										onClick={clearCart}
-										className="min-h-11 text-[0.8125rem] font-medium text-destructive hover:underline hover:underline-offset-4"
+										className="min-h-11 text-sm font-medium text-destructive hover:underline hover:underline-offset-4"
 									>
 										Remover tudo
 									</button>
@@ -168,7 +168,7 @@ export default function Cart() {
 						</div>
 
 						{count > 0 && (
-							<p className="mt-3.5 flex items-start gap-2.5 px-2 text-[0.8125rem]/5 text-muted-foreground">
+							<p className="mt-3.5 flex items-start gap-2.5 px-2 text-sm/5 text-muted-foreground">
 								<TriangleAlertIcon
 									aria-hidden="true"
 									className="mt-px size-4 shrink-0 text-warning"
@@ -192,7 +192,7 @@ export default function Cart() {
 					/>
 				</div>
 
-				<div className="sticky bottom-0 z-30 -mx-4 mt-8 flex items-center gap-3.5 border-t border-border bg-card px-4 pt-3 pb-4 shadow-[0_-10px_24px_-16px_rgb(0_38_71/0.3)] sm:-mx-8 sm:px-8 lg:hidden">
+				<div className="sticky bottom-0 z-30 -mx-4 mt-8 flex items-center gap-3.5 border-t border-border bg-card px-4 pt-3 pb-4 sm:-mx-8 sm:px-8 lg:hidden">
 					<p className="flex flex-col text-xs text-muted-foreground">
 						Total
 						<strong className="text-xl font-semibold text-heading">

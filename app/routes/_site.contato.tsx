@@ -44,7 +44,7 @@ export default function Contact() {
 								<li key={href}>
 									<a
 										href={href}
-										className="flex items-center gap-4 rounded-3xl bg-muted p-5 transition-colors hover:bg-navy-100"
+										className="flex items-center gap-4 rounded-3xl bg-muted p-5 transition-colors hover:bg-brand-blue/10"
 									>
 										<span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card text-highlight">
 											<PhoneIcon aria-hidden="true" className="size-5" />
@@ -63,7 +63,7 @@ export default function Contact() {
 							<li>
 								<a
 									href={`mailto:${contact.email}`}
-									className="flex items-center gap-4 rounded-3xl bg-muted p-5 transition-colors hover:bg-navy-100"
+									className="flex items-center gap-4 rounded-3xl bg-muted p-5 transition-colors hover:bg-brand-blue/10"
 								>
 									<span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-card text-highlight">
 										<MailIcon aria-hidden="true" className="size-5" />

@@ -20,7 +20,7 @@ export function ScrollToTopButton() {
 		>
 			<span
 				aria-hidden="true"
-				className="relative flex size-11 items-center justify-center rounded-full bg-brand-green text-brand-blue shadow-[0_0_0_6px_--alpha(var(--color-brand-green)/18%)] transition-transform group-hover:-translate-y-1"
+				className="relative flex size-11 items-center justify-center rounded-full bg-brand-green text-brand-blue ring-6 ring-brand-green/20 transition-transform group-hover:-translate-y-1"
 			>
 				<span className="absolute inset-0 animate-ping rounded-full bg-brand-green/60 [animation-duration:2s] motion-reduce:animate-none" />
 				<ChevronUpIcon className="relative size-5 stroke-[2.5]" />

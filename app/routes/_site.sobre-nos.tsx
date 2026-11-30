@@ -51,7 +51,7 @@ export default function About() {
 		<div className="relative isolate overflow-hidden bg-background">
 			<section
 				aria-labelledby="sobre-titulo"
-				className="relative isolate overflow-hidden bg-navy-100"
+				className="relative isolate overflow-hidden bg-brand-blue/10"
 			>
 				<Arc
 					shape="ring"
@@ -84,7 +84,7 @@ export default function About() {
 						width={548}
 						height={520}
 						fetchPriority="high"
-						className="aspect-548/520 w-full rounded-[2rem] object-cover"
+						className="aspect-548/520 w-full rounded-2xl object-cover"
 					/>
 				</div>
 			</section>
@@ -133,7 +133,7 @@ export default function About() {
 						/>
 						<span
 							aria-hidden="true"
-							className="absolute top-[19%] left-[22.4%] flex h-[10%] w-[19.4%] items-center text-[1.75cqw] font-medium whitespace-nowrap text-slate-700"
+							className="absolute top-[19%] left-[22.4%] flex h-[10%] w-[19.4%] items-center text-[1.75cqw] font-medium whitespace-nowrap text-muted-foreground"
 						>
 							Indício de ocorrência
 						</span>

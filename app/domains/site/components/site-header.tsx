@@ -80,8 +80,7 @@ export function SiteHeader() {
 		<header
 			className={cn(
 				"z-40 border-b border-transparent bg-background transition-shadow duration-300 max-lg:sticky max-lg:top-0 max-lg:border-border",
-				scrolled &&
-					"max-lg:shadow-[0_10px_28px_-14px_--alpha(var(--color-brand-blue)/35%)]",
+				scrolled && "max-lg:shadow-lg max-lg:shadow-brand-blue/15",
 			)}
 		>
 			<div className="relative mx-auto flex min-h-19 w-full max-w-7xl items-center gap-1.5 px-4 sm:gap-2 sm:px-8">

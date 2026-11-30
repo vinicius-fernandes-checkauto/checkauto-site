@@ -69,7 +69,7 @@ function ToggleButton({
 			aria-expanded={expanded}
 			onClick={onToggle}
 			className={cn(
-				"group/toggle flex min-h-11 w-full items-center gap-2 text-left text-[0.9375rem]/5 font-semibold text-heading transition-colors hover:text-highlight",
+				"group/toggle flex min-h-11 w-full items-center gap-2 text-left text-base/5 font-semibold text-heading transition-colors hover:text-highlight",
 				className,
 			)}
 		>
@@ -86,7 +86,7 @@ function ToggleButton({
 
 function planTone(plan: Plan, _index: number) {
 	return plan.recommended
-		? "border-transparent bg-linear-to-b from-navy-600 via-navy-700 to-navy-900 text-white"
+		? "border-transparent bg-linear-to-b from-brand-blue via-brand-blue to-brand-blue-dark text-white"
 		: "border-border bg-card";
 }
 
@@ -96,7 +96,7 @@ function IncludedSeal({ className }: { className?: string }) {
 			role="img"
 			aria-label="Incluso"
 			className={cn(
-				"shrink-0 fill-highlight text-background group-data-recommended/plan:fill-brand-green group-data-recommended/plan:text-navy-700",
+				"shrink-0 fill-highlight text-background group-data-recommended/plan:fill-brand-green group-data-recommended/plan:text-brand-blue",
 				className,
 			)}
 		/>
@@ -112,7 +112,7 @@ function PlanSummary({ plan }: { plan: Plan }) {
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex flex-col gap-1">
-				<p className="text-[0.6875rem] font-semibold tracking-[0.14em] text-highlight uppercase group-data-recommended/plan:text-brand-green">
+				<p className="text-xs font-semibold tracking-widest text-highlight uppercase group-data-recommended/plan:text-brand-green">
 					{plan.kicker}
 				</p>
 				<h3 className="text-2xl font-medium tracking-tight group-data-recommended/plan:text-white">
@@ -217,7 +217,7 @@ function PlanColumn({
 			{plan.recommended && (
 				<PlanBadge className="absolute -top-3 left-1/2 z-20 -translate-x-1/2" />
 			)}
-			<div className="sticky top-[var(--plans-sticky-top,0px)] z-10 -mx-5 rounded-t-3xl bg-inherit px-5 pt-5 pb-4 group-data-recommended/plan:bg-navy-600">
+			<div className="sticky top-[var(--plans-sticky-top,0px)] z-10 -mx-5 rounded-t-3xl bg-inherit px-5 pt-5 pb-4 group-data-recommended/plan:bg-brand-blue">
 				<PlanSummary plan={plan} />
 			</div>
 			<ul className="contents">
@@ -300,7 +300,7 @@ function FeatureList({
 				return (
 					<li
 						key={item.name}
-						className="flex min-h-11.5 items-center gap-3 border-b border-foreground/15 text-[0.9375rem] group-data-recommended/plan:border-white/15 last:border-b-0"
+						className="flex min-h-11.5 items-center gap-3 border-b border-foreground/15 text-base group-data-recommended/plan:border-white/15 last:border-b-0"
 					>
 						{included ? (
 							<IncludedSeal className="size-5.5" />
@@ -396,7 +396,7 @@ export function PlansComparison({ onSelect, intro }: PlansComparisonProps) {
 				<div className="row-span-full grid grid-rows-subgrid">
 					<div className="flex flex-col gap-2 self-end pb-4">
 						{intro}
-						<p className="mt-1 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+						<p className="mt-1 text-xs font-semibold tracking-widest text-muted-foreground uppercase">
 							Principais itens de cada pacote
 						</p>
 					</div>
@@ -412,7 +412,7 @@ export function PlansComparison({ onSelect, intro }: PlansComparisonProps) {
 							<span
 								key={row.item.name}
 								aria-hidden="true"
-								className="flex flex-col justify-center border-t border-border text-[0.9375rem]/5 font-medium last:border-b"
+								className="flex flex-col justify-center border-t border-border text-base/5 font-medium last:border-b"
 							>
 								{row.item.name}
 								{row.item.hint && (

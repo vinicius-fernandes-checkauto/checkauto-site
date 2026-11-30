@@ -264,7 +264,7 @@ export function HeroSection() {
 					<p className="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-heading lg:absolute lg:top-[calc(50%+var(--mh)/2+0.75rem)] lg:right-[calc(var(--mw)/2)] lg:translate-x-1/2">
 						<span
 							aria-hidden="true"
-							className="size-3 shrink-0 rounded-full bg-brand-blue shadow-[0_0_0_3px_white,0_2px_8px_--alpha(var(--color-brand-blue-dark)/35%)]"
+							className="size-3 shrink-0 rounded-full bg-brand-blue shadow-md ring-3 shadow-brand-blue-dark/35 ring-white"
 						/>
 						<span>
 							<span className="pointer-coarse:hidden">
@@ -300,12 +300,12 @@ export function HeroSection() {
 							width={949}
 							height={867}
 							fetchPriority="high"
-							className="relative size-full animate-in drop-shadow-[0_30px_34px_--alpha(var(--color-brand-blue-dark)/30%)] duration-1200 ease-out fill-mode-both fade-in slide-in-from-right-[60%] motion-reduce:animate-none"
+							className="relative size-full animate-in drop-shadow-2xl drop-shadow-brand-blue-dark/30 duration-1200 ease-out fill-mode-both fade-in slide-in-from-right-[60%] motion-reduce:animate-none"
 						/>
 						<span
 							aria-hidden="true"
 							data-hero-scan
-							className="invisible absolute inset-y-[-4%] left-0 w-0.75 rounded-full bg-brand-blue shadow-[0_0_18px_4px_--alpha(var(--color-brand-blue)/45%)] before:absolute before:inset-y-0 before:right-0.75 before:w-35 before:bg-linear-to-r before:from-transparent before:to-brand-blue/16"
+							className="invisible absolute inset-y-[-4%] left-0 w-0.75 rounded-full bg-brand-blue shadow-lg shadow-brand-blue/45 before:absolute before:inset-y-0 before:right-0.75 before:w-35 before:bg-linear-to-r before:from-transparent before:to-brand-blue/16"
 						/>
 
 						{features.map(({ title }, index) => {
@@ -342,8 +342,8 @@ export function HeroSection() {
 										className={cn(
 											"relative size-3 rounded-full transition-all duration-300",
 											isActive
-												? "scale-135 bg-white shadow-[0_0_0_4px_var(--color-brand-blue),0_0_22px_6px_--alpha(var(--color-brand-blue)/45%)]"
-												: "bg-brand-blue shadow-[0_0_0_3px_white,0_2px_8px_--alpha(var(--color-brand-blue-dark)/35%)]",
+												? "scale-135 bg-white shadow-lg ring-4 shadow-brand-blue/45 ring-brand-blue"
+												: "bg-brand-blue shadow-md ring-3 shadow-brand-blue-dark/35 ring-white",
 										)}
 									/>
 								</button>
@@ -360,7 +360,7 @@ export function HeroSection() {
 										} as CSSProperties
 									}
 									className={cn(
-										"pointer-events-none absolute z-30 flex w-60 animate-in items-start gap-3 rounded-[1.25rem] border border-border bg-card px-4 py-3.5 shadow-[0_24px_48px_-20px_--alpha(var(--color-brand-blue-dark)/45%)] duration-200 ease-out zoom-in-95 fade-in motion-reduce:animate-none max-lg:left-[clamp(-2.5rem,calc(var(--px)*100%-7.5rem),calc(100%-16rem))] lg:top-[calc(var(--py)*100%)] lg:left-[calc(var(--px)*100%)] lg:w-72 lg:-translate-y-1/2",
+										"pointer-events-none absolute z-30 flex w-60 animate-in items-start gap-3 rounded-xl border border-border bg-card px-4 py-3.5 shadow-2xl shadow-brand-blue-dark/30 duration-200 ease-out zoom-in-95 fade-in motion-reduce:animate-none max-lg:left-[clamp(-2.5rem,calc(var(--px)*100%-7.5rem),calc(100%-16rem))] lg:top-[calc(var(--py)*100%)] lg:left-[calc(var(--px)*100%)] lg:w-72 lg:-translate-y-1/2",
 										point.top > 55
 											? "max-lg:bottom-[calc((1-var(--py))*100%+1.75rem)]"
 											: "max-lg:top-[calc(var(--py)*100%+1.75rem)]",
@@ -373,10 +373,10 @@ export function HeroSection() {
 										<feature.icon aria-hidden="true" className="size-5" />
 									</span>
 									<span className="flex min-w-0 flex-col gap-0.5">
-										<b className="text-[0.9375rem]/5 font-semibold text-heading">
+										<b className="text-base/5 font-semibold text-heading">
 											{feature.title}
 										</b>
-										<span className="text-[0.8125rem]/4.5 text-muted-foreground">
+										<span className="text-sm/4.5 text-muted-foreground">
 											{feature.description}
 										</span>
 									</span>

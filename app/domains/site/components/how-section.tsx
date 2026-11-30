@@ -120,7 +120,7 @@ export function HowSection() {
 						</SectionEyebrow>
 						<h2
 							id="como-funciona-titulo"
-							className="text-3xl/tight font-medium tracking-tight text-white lg:text-[2.75rem]/[1.1]"
+							className="text-3xl/tight font-medium tracking-tight text-white lg:text-5xl/tight"
 						>
 							Histórico completo em{" "}
 							<span className="text-brand-green">3 passos</span>
@@ -178,7 +178,7 @@ export function HowSection() {
 
 							<div
 								data-float
-								className="w-full max-w-100 min-w-0 rounded-[1.75rem] bg-white/8 p-2.5 max-sm:[zoom:0.88] lg:max-w-none lg:flex-1 lg:max-xl:[zoom:0.74]"
+								className="w-full max-w-100 min-w-0 rounded-2xl bg-white/8 p-2.5 max-sm:[zoom:0.88] lg:max-w-none lg:flex-1 lg:max-xl:[zoom:0.74]"
 							>
 								{step.preview === "plate" && <PlateTypingPreview />}
 								{step.preview === "plans" && <PlansPickingPreview />}

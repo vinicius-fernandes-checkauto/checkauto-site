@@ -152,7 +152,7 @@ export function DataSection() {
 	}, [openId, isDesktop, baseId]);
 
 	return (
-		<div className="bg-[color-mix(in_oklab,var(--color-brand-blue)_6%,var(--background))]">
+		<div className="bg-brand-blue/6">
 			<section
 				id="dados-da-consulta"
 				aria-labelledby="dados-da-consulta-titulo"
@@ -162,7 +162,7 @@ export function DataSection() {
 					<SectionEyebrow>Dados da consulta</SectionEyebrow>
 					<h2
 						id="dados-da-consulta-titulo"
-						className="text-3xl/tight font-semibold tracking-tight lg:text-[2rem]/tight"
+						className="text-3xl/tight font-semibold tracking-tight"
 					>
 						Transparência total para uma compra sem surpresas
 					</h2>
@@ -231,7 +231,7 @@ export function DataSection() {
 							key={id}
 							id={panelId(id)}
 							className={cn(
-								"relative hidden flex-col gap-3 rounded-2xl border border-border bg-card p-6 pr-16 shadow-[0_24px_48px_-24px_rgb(0_46_85/0.35)] transition-[opacity,translate,visibility] duration-300 ease-out motion-reduce:transition-none xl:[@media(min-height:770px)]:absolute xl:[@media(min-height:770px)]:top-1/2 xl:[@media(min-height:770px)]:left-1/2 xl:[@media(min-height:770px)]:flex xl:[@media(min-height:770px)]:w-104 xl:[@media(min-height:770px)]:-translate-x-1/2 xl:[@media(min-height:770px)]:p-7 xl:[@media(min-height:770px)]:pr-16",
+								"relative hidden flex-col gap-3 rounded-2xl border border-border bg-card p-6 pr-16 shadow-2xl shadow-brand-blue/30 transition-[opacity,translate,visibility] duration-300 ease-out motion-reduce:transition-none xl:[@media(min-height:770px)]:absolute xl:[@media(min-height:770px)]:top-1/2 xl:[@media(min-height:770px)]:left-1/2 xl:[@media(min-height:770px)]:flex xl:[@media(min-height:770px)]:w-104 xl:[@media(min-height:770px)]:-translate-x-1/2 xl:[@media(min-height:770px)]:p-7 xl:[@media(min-height:770px)]:pr-16",
 								openId === id
 									? "visible opacity-100 xl:[@media(min-height:770px)]:-translate-y-1/2"
 									: "invisible opacity-0 xl:[@media(min-height:770px)]:-translate-y-[calc(50%-0.75rem)]",

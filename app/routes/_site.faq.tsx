@@ -85,7 +85,7 @@ export default function Faq() {
 									value={query}
 									onChange={(event) => setQuery(event.target.value)}
 									placeholder="Buscar uma dúvida, ex.: gravame, pagamento"
-									className="h-14 w-full rounded-full border border-border bg-card pr-14 pl-13 text-base text-heading shadow-[0_12px_32px_-20px_--alpha(var(--color-brand-blue)/18%)] outline-none placeholder:text-muted-foreground focus-visible:border-brand-blue focus-visible:ring-3 focus-visible:ring-brand-blue/15 [&::-webkit-search-cancel-button]:hidden"
+									className="h-14 w-full rounded-full border border-border bg-card pr-14 pl-13 text-base text-heading shadow-lg shadow-brand-blue/10 outline-none placeholder:text-muted-foreground focus-visible:border-brand-blue focus-visible:ring-3 focus-visible:ring-brand-blue/15 [&::-webkit-search-cancel-button]:hidden"
 								/>
 								{query && (
 									<button
@@ -197,7 +197,7 @@ export default function Faq() {
 							>
 								Não encontrou sua dúvida?
 							</h2>
-							<p className="text-[0.9375rem]/6 text-mist">
+							<p className="text-base/6 text-mist">
 								Nossa equipe atende por telefone e e-mail e responde rápido.
 							</p>
 						</div>

@@ -18,7 +18,7 @@ export function AccountPageHeader({
 					{title}
 				</h1>
 				{description && (
-					<p className="max-w-[52ch] text-[0.9375rem]/6 text-muted-foreground">
+					<p className="max-w-[52ch] text-base/6 text-muted-foreground">
 						{description}
 					</p>
 				)}

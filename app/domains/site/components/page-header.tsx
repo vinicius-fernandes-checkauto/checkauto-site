@@ -18,7 +18,7 @@ export function PageHeader({
 	return (
 		<header className={cn("flex flex-col gap-3", className)}>
 			<nav aria-label="Você está em" className="pb-5">
-				<ol className="flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
+				<ol className="flex items-center gap-2 text-sm text-muted-foreground">
 					<li>
 						<Link to="/" className="transition-colors hover:text-heading">
 							Início

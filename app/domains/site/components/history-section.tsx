@@ -190,7 +190,7 @@ export function HistorySection() {
 						<SectionEyebrow>Nossa história</SectionEyebrow>
 						<h2
 							id="nossa-historia-titulo"
-							className="text-3xl/tight font-normal tracking-tight text-heading lg:text-[2.75rem]/[1.1]"
+							className="text-3xl/tight font-normal tracking-tight text-heading lg:text-5xl/tight"
 						>
 							<span className="block">Mais de 25 anos abrindo</span>
 							<span className="block">
@@ -199,7 +199,7 @@ export function HistorySection() {
 							</span>
 						</h2>
 					</div>
-					<p className="max-w-sm text-[0.9375rem]/6 text-muted-foreground">
+					<p className="max-w-sm text-base/6 text-muted-foreground">
 						Role a página e acompanhe como a primeira consulta veicular do país
 						chegou a mais de 13 milhões.
 					</p>
@@ -226,7 +226,7 @@ export function HistorySection() {
 						data-timeline-tip
 						className={cn(
 							lineX,
-							"absolute top-full z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-blue shadow-[0_0_0_6px_--alpha(var(--color-brand-green)/25%)]",
+							"absolute top-full z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-blue ring-6 ring-brand-green/25",
 						)}
 					>
 						<span
@@ -236,8 +236,8 @@ export function HistorySection() {
 						/>
 					</span>
 
-					<p className="sticky top-24 z-20 mb-4 inline-flex items-baseline gap-2.5 self-end rounded-full bg-brand-blue px-5 py-2.5 shadow-[0_16px_32px_-16px_--alpha(var(--color-brand-blue)/45%)] lg:top-6 lg:self-center">
-						<span className="text-[0.8125rem] font-medium text-mist">
+					<p className="sticky top-24 z-20 mb-4 inline-flex items-baseline gap-2.5 self-end rounded-full bg-brand-blue px-5 py-2.5 shadow-xl shadow-brand-blue/30 lg:top-6 lg:self-center">
+						<span className="text-sm font-medium text-mist">
 							Consultas realizadas
 						</span>
 						<span
@@ -264,7 +264,7 @@ export function HistorySection() {
 											"relative col-start-2 row-start-1 font-medium tracking-tighter",
 											milestone.compactYear
 												? "text-4xl/none lg:text-7xl/none"
-												: "text-5xl/none lg:text-[5.5rem]/none",
+												: "text-5xl/none lg:text-8xl/none",
 											onLeft
 												? "lg:col-start-3 lg:pl-4"
 												: "lg:col-start-1 lg:pr-4 lg:text-right",
@@ -305,7 +305,7 @@ export function HistorySection() {
 											onLeft ? "lg:col-start-1" : "lg:col-start-3",
 											featured
 												? "bg-brand-blue text-white"
-												: "border border-border bg-card text-heading shadow-[0_12px_32px_-20px_--alpha(var(--color-brand-blue)/18%)]",
+												: "border border-border bg-card text-heading shadow-lg shadow-brand-blue/10",
 										)}
 									>
 										<div className="flex flex-wrap items-center gap-2">
@@ -330,7 +330,7 @@ export function HistorySection() {
 										</h3>
 										<p
 											className={cn(
-												"text-[0.9375rem]/6",
+												"text-base/6",
 												featured ? "text-mist" : "text-muted-foreground",
 											)}
 										>

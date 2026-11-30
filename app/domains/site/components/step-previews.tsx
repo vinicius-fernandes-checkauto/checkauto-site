@@ -132,13 +132,11 @@ export function PlansPickingPreview() {
 									: "border-border",
 							)}
 						>
-							<span className="text-[0.8125rem] font-semibold">
-								{plan.shortName}
-							</span>
+							<span className="text-sm font-semibold">{plan.shortName}</span>
 							<span className="text-xs tabular-nums">R$ {plan.price}</span>
 							<span
 								className={cn(
-									"mt-1.5 flex h-6 items-center justify-center rounded-full text-[0.625rem] font-semibold transition-colors duration-300",
+									"mt-1.5 flex h-6 items-center justify-center rounded-full text-xs font-semibold transition-colors duration-300",
 									active ? "bg-brand-green text-secondary" : "bg-muted",
 								)}
 							>

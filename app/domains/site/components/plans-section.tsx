@@ -67,7 +67,7 @@ export function PlansSection() {
 								<SectionEyebrow>Pacotes</SectionEyebrow>
 								<h2
 									id="pacotes-titulo-desktop"
-									className="text-[2rem]/[1.12] font-medium tracking-tight"
+									className="text-3xl/tight font-medium tracking-tight"
 								>
 									Escolha a consulta ideal para você.
 								</h2>
@@ -81,7 +81,7 @@ export function PlansSection() {
 					className="mt-4 flex flex-col gap-3 rounded-3xl border border-border bg-card p-5 lg:mt-10 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,2fr)_auto] lg:items-center lg:gap-8 lg:px-8 lg:py-7"
 				>
 					<div className="flex flex-col gap-1.5">
-						<p className="text-[0.6875rem] font-semibold tracking-[0.14em] text-highlight uppercase group-data-recommended/plan:text-brand-green">
+						<p className="text-xs font-semibold tracking-widest text-highlight uppercase group-data-recommended/plan:text-brand-green">
 							{corporatePlan.kicker}
 						</p>
 						<h3 className="text-2xl font-medium tracking-tight group-data-recommended/plan:text-white">

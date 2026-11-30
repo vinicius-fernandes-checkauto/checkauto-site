@@ -57,12 +57,12 @@ export function AddPlateForm({ label, onAdd }: AddPlateFormProps) {
 				<div
 					className={cn(
 						"flex min-w-0 flex-1 items-center gap-1.5 rounded-full border border-dashed bg-card p-1 has-[input:focus-visible]:border-solid has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring has-[input:focus-visible]:outline-solid",
-						error ? "border-destructive" : "border-slate-300",
+						error ? "border-destructive" : "border-brand-blue/25",
 					)}
 				>
 					<span
 						aria-hidden="true"
-						className="flex size-9 shrink-0 flex-col items-center justify-center gap-0.5 rounded-full bg-navy-50 text-[0.625rem] leading-none font-semibold tracking-wider text-heading"
+						className="flex size-9 shrink-0 flex-col items-center justify-center gap-0.5 rounded-full bg-brand-blue/6 text-xs leading-none font-semibold tracking-wider text-heading"
 					>
 						<span className="h-0.5 w-3.5 rounded-full bg-brand-blue" />
 						BR
@@ -78,7 +78,7 @@ export function AddPlateForm({ label, onAdd }: AddPlateFormProps) {
 						{...withMask(register("plate"), normalizePlate)}
 						aria-invalid={error ? true : undefined}
 						aria-describedby={messageId}
-						className="h-11 min-w-0 flex-1 bg-transparent px-1 text-[0.9375rem] font-semibold tracking-[0.12em] text-heading uppercase outline-none placeholder:font-normal placeholder:tracking-normal placeholder:text-muted-foreground placeholder:normal-case"
+						className="h-11 min-w-0 flex-1 bg-transparent px-1 text-base font-semibold tracking-widest text-heading uppercase outline-none placeholder:font-normal placeholder:tracking-normal placeholder:text-muted-foreground placeholder:normal-case"
 					/>
 					<Button type="submit" variant="secondary" size="sm">
 						Adicionar

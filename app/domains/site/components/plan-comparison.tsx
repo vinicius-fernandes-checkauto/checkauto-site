@@ -65,7 +65,7 @@ export function PlanComparison({ plan }: { plan: Plan }) {
 							<tr>
 								<th
 									scope="col"
-									className="border-b border-border px-5 py-4 text-[0.8125rem] font-semibold text-muted-foreground"
+									className="border-b border-border px-5 py-4 text-sm font-semibold text-muted-foreground"
 								>
 									Informação
 								</th>
@@ -78,7 +78,7 @@ export function PlanComparison({ plan }: { plan: Plan }) {
 											highlight(item.id),
 										)}
 									>
-										<span className="block text-[0.9375rem] font-semibold text-heading">
+										<span className="block text-base font-semibold text-heading">
 											{item.shortName}
 										</span>
 										<span className="block text-xs font-normal text-muted-foreground">
@@ -94,7 +94,7 @@ export function PlanComparison({ plan }: { plan: Plan }) {
 									<th
 										scope="rowgroup"
 										colSpan={plans.length + 1}
-										className="border-t border-border px-5 pt-4 pb-2 text-xs font-semibold tracking-[0.1em] text-highlight uppercase"
+										className="border-t border-border px-5 pt-4 pb-2 text-xs font-semibold tracking-widest text-highlight uppercase"
 									>
 										{group.title}
 									</th>
@@ -161,13 +161,13 @@ export function PlanComparison({ plan }: { plan: Plan }) {
 													<span className="sr-only"> com o {column.name}</span>
 												</Button>
 												{current ? (
-													<span className="inline-flex min-h-9 items-center justify-center text-[0.8125rem] font-medium text-muted-foreground">
+													<span className="inline-flex min-h-9 items-center justify-center text-sm font-medium text-muted-foreground">
 														Você está aqui
 													</span>
 												) : (
 													<Link
 														to={column.detailsUrl}
-														className="inline-flex min-h-9 items-center justify-center text-[0.8125rem] font-semibold text-heading underline decoration-1 underline-offset-4 hover:decoration-2"
+														className="inline-flex min-h-9 items-center justify-center text-sm font-semibold text-heading underline decoration-1 underline-offset-4 hover:decoration-2"
 													>
 														Detalhes do plano
 														<span className="sr-only"> {column.name}</span>

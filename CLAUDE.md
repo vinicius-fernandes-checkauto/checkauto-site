@@ -150,12 +150,11 @@ Regras de organização:
   - valores de **posição e tamanho de layout**, que não são estilo visual: `top-[17%]`, `w-[min(…)]`, `lg:min-h-[calc(100svh-…)]`, `cqw`.
 - **Tokens têm a nomenclatura do shadcn e não se criam tokens novos.** Os nomes são os do shadcn/Tailwind (`background`, `card`, `primary`, `muted-foreground`, `border`, `ring`, `--radius`, `shadow-*`, `text-*`) mais os da marca que já existem (`heading`, `highlight`, `brand-*`).
 - **Faltou um valor?** Não use arbitrário nem crie token. **Ajuste o valor do token que já existe** em `app/app.css` (`:root` ou `@theme`) para seguir o padrão visual do DS, ou use o degrau mais próximo da escala.
-- **Dívida conhecida:** o código ainda tem valores soltos, anteriores a esta regra:
-  - cerca de 85 tamanhos de texto arbitrários (`0.625rem`, `0.6875rem`, `0.8125rem`, `0.9375rem`, `1.75rem`, `2.75rem`);
-  - 23 sombras arbitrárias, 3 `color-mix` e 4 raios arbitrários;
-  - 8 cores em hex nos componentes e usos de `navy-*`/`slate-*`.
-
-  Ao mexer num arquivo, troque pelo degrau mais próximo da escala ou do token existente (por exemplo `text-[0.8125rem]` → `text-sm`, `shadow-[…]` → `shadow-*` do tema), **sem criar token**. Se a troca mudar demais o visual, ajuste o valor do token no `app.css` em vez de manter o arbitrário.
+- **Dívida quitada em 30/11/2026:** os tamanhos de texto, sombras, raios, `tracking`, `color-mix` e cores `navy-*`/`slate-*`/`red-*` soltos foram trocados pelo degrau mais próximo da escala ou por token com opacidade. Como referência para casos novos:
+  - texto: `0.625rem`/`0.6875rem` → `text-xs`, `0.8125rem` → `text-sm`, `0.9375rem` → `text-base`; título de seção `lg:text-5xl/tight`;
+  - sombra: `shadow-lg`/`xl`/`2xl` com a cor da marca (`shadow-brand-blue/30`); anel em volta: `ring-*` (`ring-6 ring-brand-green/25`);
+  - `tracking-[…]` → `tracking-widest`; tom claro de seção → `bg-brand-blue/6`; erro → `bg-destructive/10`, `border-destructive/30`.
+  - Ficam de propósito: as cores oficiais do logo do Google em `icons.tsx`, o `theme-color` do `root.tsx` e o código comentado do dono.
 
 ### Cores da marca (fixas)
 
@@ -171,7 +170,7 @@ Regras de cor:
 
 - **Botão é `bg-primary` (#008143).** O verde claro #66C61C nunca vai em fundo de botão nem em texto pequeno sobre fundo claro, porque não passa em contraste.
 - **Tons claros saem da cor da marca com opacidade**, não da paleta do Tailwind: `bg-brand-blue/6`, `bg-brand-green/15`, `border-brand-green/50`, `--alpha(var(--color-brand-blue)/35%)` em sombras. Evite `green-50`, `navy-50` e `slate-*` em UI nova, salvo semântica (erro, alerta).
-- Tom claro opaco, para cards sobre formas decorativas: hoje usa `color-mix` inline (dívida). Em código novo, use um token existente (`bg-accent`, `bg-muted`, `bg-card`) ou a cor da marca com opacidade.
+- Tom claro opaco, para cards sobre formas decorativas: use um token existente (`bg-accent`, `bg-muted`, `bg-card`) ou a cor da marca com opacidade.
 - Fundo de página e seção: `bg-background` (#F3F5F2). Cards: `bg-card`. Bordas: `border-border`.
 
 ### Tokens
@@ -186,7 +185,7 @@ Use **só os tokens semânticos do shadcn** definidos em `:root` do `app/app.css
 - **Poppins** 400/500/600 (`font-sans` e `font-heading`). Os títulos (`h1`–`h6`) já saem com `text-heading` e `text-balance` pela base.
 - Tipografia com a escala do Tailwind, por exemplo:
   - título de página: `text-3xl/tight font-medium tracking-tight lg:text-4xl/tight`;
-  - título de seção: hoje `lg:text-[2.75rem]/[1.1]` (dívida: passar para o degrau da escala, como `lg:text-5xl`, ajustando o valor do degrau no `@theme` se precisar);
+  - título de seção: `text-3xl/tight … lg:text-5xl/tight`;
   - corpo: `text-base/relaxed text-muted-foreground` ou `text-sm/6`;
   - rótulo: `text-sm font-medium`.
 - Eyebrow de seção: `<SectionEyebrow>`, que usa caixa alta, `tracking-widest` e `text-highlight`. Sem ícone.
@@ -212,7 +211,7 @@ Use **só os tokens semânticos do shadcn** definidos em `:root` do `app/app.css
 - **LicensePlate** (`~/shared/components/license-plate`): moldura de placa Mercosul (faixa azul "BRASIL" e borda azul-marinho). Recebe o conteúdo como `children`: o `input` no `PlateForm` e o texto animado na prévia de "Como funciona". Placa nova na interface usa este componente.
 - **PlanBadge** (`~/shared/components/plan-badge`): selo do pacote recomendado; o texto vem de `recommendedPlanLabel` em `~/content/plans`.
 - **HeaderCart** (site), **AccountMenu** (conta), **AccountPageHeader** (título, descrição e ação das páginas da conta).
-- Campos de formulário: `h-11 rounded-full border-border bg-card px-4.5 text-sm`, com label acima (`px-1 text-[0.8125rem] font-medium`) e erro embaixo em `text-destructive`.
+- Campos de formulário: `h-11 rounded-full border-border bg-card px-4.5 text-sm`, com label acima (`px-1 text-sm font-medium`) e erro embaixo em `text-destructive`.
 
 ### Elementos da marca
 

@@ -47,7 +47,7 @@ function CreditCard({
 				className="relative h-7 w-10 rounded-md bg-brand-green/80 ring-1 ring-white/30"
 			/>
 
-			<p className="relative text-lg font-medium tracking-[0.2em] tabular-nums">
+			<p className="relative text-lg font-medium tracking-widest tabular-nums">
 				<span aria-hidden="true">•••• •••• •••• </span>
 				<span className="sr-only">Cartão com final </span>
 				{last4 || "••••"}

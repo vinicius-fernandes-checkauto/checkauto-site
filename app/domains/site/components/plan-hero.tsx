@@ -66,7 +66,7 @@ export function PlanHero({ plan }: { plan: Plan }) {
 			/>
 			<div className="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 pt-4 pb-14 sm:px-8 lg:pb-16">
 				<nav aria-label="Você está em">
-					<ol className="flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
+					<ol className="flex items-center gap-2 text-sm text-muted-foreground">
 						<li>
 							<Link to="/" className="transition-colors hover:text-heading">
 								Início
@@ -104,7 +104,7 @@ export function PlanHero({ plan }: { plan: Plan }) {
 							</div>
 							<h1
 								id="pacote-titulo"
-								className="text-4xl/tight font-medium tracking-tight text-heading lg:text-[3.25rem]/[1.05]"
+								className="text-4xl/tight font-medium tracking-tight text-heading lg:text-5xl/tight"
 							>
 								Checkauto{" "}
 								<span className="text-highlight">{plan.shortName}</span>
@@ -121,7 +121,7 @@ export function PlanHero({ plan }: { plan: Plan }) {
 								</span>
 								<span className="text-muted-foreground">/consulta</span>
 							</p>
-							<span className="rounded-full bg-brand-blue/7 px-3 py-1 text-[0.8125rem] font-semibold text-heading">
+							<span className="rounded-full bg-brand-blue/7 px-3 py-1 text-sm font-semibold text-heading">
 								{plan.infoCount} informações
 							</span>
 						</div>
@@ -141,7 +141,7 @@ export function PlanHero({ plan }: { plan: Plan }) {
 						</Link>
 					</div>
 
-					<div className="relative isolate flex flex-col gap-3.5 overflow-hidden rounded-4xl bg-linear-to-b from-navy-600 to-navy-900 p-7 text-white shadow-[0_32px_64px_-32px_--alpha(var(--color-brand-blue)/60%)]">
+					<div className="relative isolate flex flex-col gap-3.5 overflow-hidden rounded-4xl bg-linear-to-b from-brand-blue to-brand-blue-dark p-7 text-white shadow-2xl shadow-brand-blue/40">
 						<span
 							aria-hidden="true"
 							style={{ maskImage: `url(${ring})` }}
@@ -178,7 +178,7 @@ export function PlanHero({ plan }: { plan: Plan }) {
 								);
 							})}
 						</ul>
-						<p className="border-t border-white/12 pt-3 text-[0.8125rem] text-mist">
+						<p className="border-t border-white/12 pt-3 text-sm text-mist">
 							+ {sharedExtraInfoCount} informações em todos os pacotes
 						</p>
 					</div>

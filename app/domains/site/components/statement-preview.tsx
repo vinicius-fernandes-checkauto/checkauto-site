@@ -11,11 +11,11 @@ export function StatementPreview({ className }: { className?: string }) {
 			role="img"
 			aria-label="Prévia de um extrato real da Checkauto, com dados pessoais tarjados: resumo da consulta, dados e histórico do veículo"
 			className={cn(
-				"flex h-92 w-full flex-col overflow-hidden rounded-2xl bg-slate-200 text-secondary",
+				"flex h-92 w-full flex-col overflow-hidden rounded-2xl bg-brand-blue/12 text-secondary",
 				className,
 			)}
 		>
-			<div className="flex shrink-0 items-center gap-2 bg-slate-700 px-3 py-1.5 text-[0.625rem] text-white/85">
+			<div className="flex shrink-0 items-center gap-2 bg-brand-blue/80 px-3 py-1.5 text-xs text-white/85">
 				<span className="size-2 rounded-full bg-white/30" />
 				<span className="truncate font-medium">extrato-checkauto.pdf</span>
 				<span className="ml-auto text-white/60 tabular-nums">1 / 8</span>
@@ -31,7 +31,7 @@ export function StatementPreview({ className }: { className?: string }) {
 							width={640}
 							height={829}
 							loading="lazy"
-							className="w-full bg-white shadow-[0_2px_10px_rgb(0_0_0/0.18)]"
+							className="w-full bg-white shadow-md shadow-brand-blue-dark/20"
 						/>
 					))}
 				</div>

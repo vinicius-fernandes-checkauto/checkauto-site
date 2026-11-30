@@ -26,10 +26,7 @@ export function FormField({
 }: FormFieldProps) {
 	return (
 		<div className={cn("flex flex-col gap-1.5", className)}>
-			<label
-				htmlFor={id}
-				className="px-1 text-[0.8125rem] font-medium text-heading"
-			>
+			<label htmlFor={id} className="px-1 text-sm font-medium text-heading">
 				{label}
 				{optional && (
 					<span className="font-normal text-muted-foreground"> (opcional)</span>

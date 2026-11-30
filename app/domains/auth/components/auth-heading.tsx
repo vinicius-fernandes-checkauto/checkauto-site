@@ -13,7 +13,7 @@ function AuthHeadingTitle({ className, ...props }: React.ComponentProps<"h1">) {
 	return (
 		<h1
 			className={cn(
-				"text-[1.75rem]/tight font-semibold tracking-tight text-heading lg:text-3xl/tight",
+				"text-3xl/tight font-semibold tracking-tight text-heading",
 				className,
 			)}
 			{...props}

@@ -80,7 +80,7 @@ export function SellSection() {
 		<section
 			id="hora-de-vender"
 			aria-labelledby="hora-de-vender-titulo"
-			className="relative isolate w-full overflow-hidden border-highlight bg-background text-foreground [--background:var(--color-brand-blue)] [--card-foreground:var(--color-brand-blue)] [--card:#ffffff] [--foreground:#ffffff] [--heading:#ffffff] [--highlight:var(--color-brand-green)] [--muted-foreground:rgb(255_255_255/0.82)]"
+			className="relative isolate w-full overflow-hidden border-highlight bg-background text-foreground [--background:var(--color-brand-blue)] [--card-foreground:var(--color-brand-blue)] [--card:var(--color-white)] [--foreground:var(--color-white)] [--heading:var(--color-white)] [--highlight:var(--color-brand-green)] [--muted-foreground:--alpha(var(--color-white)/82%)]"
 		>
 			<span
 				aria-hidden="true"
@@ -101,10 +101,7 @@ export function SellSection() {
 					</p>
 					<ul className="grid grid-cols-1 gap-3 sm:grid-cols-[repeat(2,max-content)] sm:gap-x-8 lg:gap-y-4">
 						{benefits.map(({ icon: Icon, title }) => (
-							<li
-								key={title}
-								className="flex items-center gap-2.5 text-[0.9375rem]"
-							>
+							<li key={title} className="flex items-center gap-2.5 text-base">
 								<Icon aria-hidden="true" className="size-4.5 text-highlight" />
 								{title}
 							</li>
@@ -148,7 +145,7 @@ export function SellSection() {
 						<AdCard className="-rotate-2" />
 						<div
 							data-tile
-							className="absolute -top-6 -right-10 z-10 flex items-center gap-3 rounded-2xl bg-card py-2.5 pr-4 pl-2.5 text-card-foreground shadow-[0_18px_40px_-18px_rgb(0_0_0/0.5)]"
+							className="absolute -top-6 -right-10 z-10 flex items-center gap-3 rounded-2xl bg-card py-2.5 pr-4 pl-2.5 text-card-foreground shadow-2xl shadow-brand-blue-dark/50"
 						>
 							<span
 								aria-hidden="true"
@@ -209,7 +206,7 @@ export function SellSection() {
 					>
 						<div className="flex items-center justify-between text-sm font-medium">
 							Histórico de KM
-							<b className="rounded-md border-[1.5px] border-card-foreground px-2 py-0.5 text-[0.6875rem] tracking-[0.12em]">
+							<b className="rounded-md border-[1.5px] border-card-foreground px-2 py-0.5 text-xs tracking-widest">
 								ABC1D23
 							</b>
 						</div>
@@ -227,11 +224,11 @@ export function SellSection() {
 									<div
 										key={year}
 										className={cn(
-											"flex h-full flex-1 flex-col items-center justify-end gap-1.5 text-[0.6875rem] text-card-foreground/70 tabular-nums",
+											"flex h-full flex-1 flex-col items-center justify-end gap-1.5 text-xs text-card-foreground/70 tabular-nums",
 											last && "font-medium text-card-foreground",
 										)}
 									>
-										<span className="text-[0.625rem]">{label}</span>
+										<span className="text-xs">{label}</span>
 										<i
 											className={cn(
 												"block w-full rounded-t-xl",
@@ -273,9 +270,7 @@ export function SellSection() {
 							<strong className="text-6xl/none font-medium tracking-tight">
 								+800 mil
 							</strong>
-							<span className="text-[0.9375rem]">
-								consultas realizadas por mês
-							</span>
+							<span className="text-base">consultas realizadas por mês</span>
 						</div>
 					</div>
 				</div>

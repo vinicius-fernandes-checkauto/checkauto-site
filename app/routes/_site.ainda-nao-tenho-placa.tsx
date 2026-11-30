@@ -73,7 +73,7 @@ export default function NoPlate() {
 						}
 						description="Descubra como conseguir essa informação essencial e faça sua consulta do histórico veicular com a Checkauto."
 					/>
-					<div className="flex max-w-3xl flex-col gap-3 rounded-3xl bg-navy-100/70 p-6 text-[0.9375rem]/7 text-heading/85 lg:p-8">
+					<div className="flex max-w-3xl flex-col gap-3 rounded-3xl bg-brand-blue/8 p-6 text-base/7 text-heading/85 lg:p-8">
 						<p>
 							A Checkauto está aqui para te ajudar em cada etapa. Sabemos que
 							encontrar o carro dos seus sonhos é apenas o primeiro passo. Antes
@@ -157,7 +157,7 @@ export default function NoPlate() {
 						>
 							Pronto para fazer sua consulta?
 						</h2>
-						<p className="text-[0.9375rem]/7 text-white/80">
+						<p className="text-base/7 text-white/80">
 							Assim que conseguir a placa do veículo seguindo nossas
 							orientações, você estará a apenas alguns cliques de ter acesso ao
 							histórico completo. A Checkauto está aqui para garantir que sua
@@ -180,7 +180,7 @@ export default function NoPlate() {
 						{nextSteps.map((step) => (
 							<li
 								key={step}
-								className="flex items-start gap-3 rounded-2xl bg-white/8 p-4 text-[0.9375rem]/6 text-white/90"
+								className="flex items-start gap-3 rounded-2xl bg-white/8 p-4 text-base/6 text-white/90"
 							>
 								<span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-green text-brand-blue">
 									<CheckIcon
