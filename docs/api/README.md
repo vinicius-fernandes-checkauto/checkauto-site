@@ -68,7 +68,6 @@ O Swagger descreve só o acesso ("Perfil 4 vê e cria só os próprios pedidos; 
 
 | Parâmetro              | O que o site envia                                                                                                                 |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `user_id`              | só quando quem está logado é admin (perfil 3): o `id` dele, para não ver pedidos de outros clientes. O perfil 4 não manda, o backend já filtra pelo usuário logado (combinado com o backend em 30/11/2026) |
 | `page`                 | a página atual, começando em 1                                                                                                     |
 | `page_size`            | 10, 20 ou 50, conforme "Por página"                                                                                                |
 | `search`               | o texto da busca (placa, chassi ou código), sem espaços nas pontas; só com 2 caracteres ou mais                                    |
@@ -124,7 +123,7 @@ Enquanto espera, o botão "Ver extrato" fica desabilitado, com o ícone girando,
 
 Integrado em 27/11/2026 (`/conta/transacoes`). É o "Histórico de Saldos" do Corp (`src/pages/Wallet/BalanceHistory/`), que lá é só do admin; aqui é a visão do próprio cliente.
 
-- **Acesso:** o perfil 4 vê só a carteira que paga as consultas dele e não manda `user_id` nem `company_id` (o backend já filtra pelo usuário logado e responde 403 se o perfil 4 mandar filtro de dono). Quando quem está logado é admin (perfil 3), o site manda `user_id` com o próprio `id`, para não mostrar carteiras de outros clientes (combinado com o backend em 30/11/2026). Regra em `ownerFilter`, `account.service.ts`.
+- **Acesso:** o perfil 4 vê só a carteira que paga as consultas dele. O site **não** manda `user_id` nem `company_id`: o backend já filtra pelo usuário logado (e responde 403 se o perfil 4 mandar filtro de dono).
 - **Parâmetros:** `date_from`, `date_to` (`AAAA-MM-DD`), `page`, `page_size`. Mesmo período padrão e limite do histórico de consultas (12 meses), e os mesmos itens por página (10, 20, 50). Na URL: `?de=`, `?ate=`, `?pagina=`, `?itens=`.
 - **Resposta** (formato vindo do Corp; o Swagger não descreve): `content.count`, `content.results[]` e `content.summary.balance`. Cada movimento: `id`, `type`, `origin` (`manual`/`automatic`), `amount` (com sinal), `balance_after`, `reason`, `created_at`. O site não usa `category`, `changed_by` nem `client` (são do admin).
 - **Rótulos de `type`:** `credit_order` Crédito por pedido, `credit_manual` Crédito manual, `debit_call` Débito de consulta, `refund` Estorno, `adjustment` Ajuste, `limit_change` Alteração de limite, `period_reset` Virada de período, `opening` Saldo inicial. Tipo desconhecido aparece com o texto cru.
@@ -150,16 +149,41 @@ O Swagger não descreve o corpo nem a resposta dessas duas rotas. A tela e o flu
 
 ### Situação da integração na área do cliente (26/11/2026)
 
-| Tela                                          | Situação                                                                                                                                                       |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Meus dados: alterar senha                     | integrado (`POST /user/change-password/`)                                                                                                                      |
-| Meus dados: telefone, endereço e marketing    | integrado em 26/11/2026: carrega com `GET /user/retrieve/{id}/` (o `id` vem da sessão) e salva com `PUT /user/update/{id}/`                                    |
-| Meus dados: contrato                          | só leitura: mostra `terms_accepted_at` e `terms_accepted_version`; sem opção de desfazer (especificação A3). "Ler contrato" abre em outra aba                  |
-| Meus dados: nome, CPF e dados da empresa (PJ) | só leitura (`first_name`, `last_name`, `cpf` e `company.corporate_name`, `fantasy_name`, `cnpj`, `state_registration`)                                         |
-| Meus dados: e-mail de acesso                  | só leitura; não há rota de troca de e-mail no contrato                                                                                                         |
-| Histórico de consultas                        | integrado em 26/11/2026: lista, busca, período, itens por página, reconsulta e extrato em PDF. Lista conferida com dados reais; reconsulta e extrato ainda não |
-| Histórico de transações                       | integrado em 27/11/2026: saldo, movimentações da carteira, período e itens por página. Ainda não conferido com dados reais                                     |
-| Nova consulta, carrinho e pagamento           | fluxo pronto em 27/11/2026 (`order/create` e `order/checkout`), com o contrato suposto. Ainda não testado contra o backend                                     |
+| Tela                                           | Situação                                                                                                                                                                                     |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Meus dados: alterar senha                      | integrado (`POST /user/change-password/`)                                                                                                                                                    |
+| Meus dados: telefone, endereço e marketing     | integrado em 26/11/2026: carrega com `GET /user/retrieve/{id}/` (o `id` vem da sessão). PF salva com `PUT /user/update/{id}/`; PJ divide entre usuário e empresa (ver "Meus dados: PF e PJ") |
+| Meus dados: contrato                           | só leitura: mostra `terms_accepted_at` e `terms_accepted_version`; sem opção de desfazer (especificação A3). "Ler contrato" abre em outra aba                                                |
+| Meus dados: nome, CPF e dados da empresa (PJ)  | só leitura (`first_name`, `last_name`, `cpf` e `company.corporate_name`, `fantasy_name`, `cnpj`, `state_registration`). Só suporte e admin alteram                                           |
+| Meus dados: contato e endereço da empresa (PJ) | integrado em 30/11/2026 com `GET /company/retrieve/{id}/` e `PUT /company/update/{id}/`. Ainda não conferido com um PJ real                                                                  |
+| Meus dados: e-mail de acesso                   | só leitura; não há rota de troca de e-mail no contrato                                                                                                                                       |
+| Histórico de consultas                         | integrado em 26/11/2026: lista, busca, período, itens por página, reconsulta e extrato em PDF. Lista conferida com dados reais; reconsulta e extrato ainda não                               |
+| Histórico de transações                        | integrado em 27/11/2026: saldo, movimentações da carteira, período e itens por página. Ainda não conferido com dados reais                                                                   |
+| Nova consulta, carrinho e pagamento            | fluxo pronto em 27/11/2026 (`order/create` e `order/checkout`), com o contrato suposto. Ainda não testado contra o backend                                                                   |
+
+### Meus dados: PF e PJ (explicado pelo backend em 30/11/2026)
+
+PF tem `user.company` nulo; PJ tem `user.company` preenchido (com `id`).
+
+| Dado                                                                | Onde fica                     | Quem altera                      |
+| ------------------------------------------------------------------- | ----------------------------- | -------------------------------- |
+| Nome, e-mail                                                        | `User` (PF e PJ)              | só suporte/admin                 |
+| Telefone pessoal                                                    | `User` (PF e PJ)              | o cliente, em `/user/update/`    |
+| CPF                                                                 | `User`, só PF                 | só suporte/admin                 |
+| Endereço                                                            | PF no `User`; PJ na `Company` | o cliente                        |
+| Razão social, nome fantasia, CNPJ, IE/IM, ramo                      | `Company`, só PJ              | só admin (403 "Sem permissão…")  |
+| Contato da empresa (`responsible_name`, `_email`, `_phone`), `site` | `Company`, só PJ              | o cliente, em `/company/update/` |
+
+- **PF:** `PUT /user/update/{id}/` com `phone`, `cep`, `street`, `number_address`, `complement`, `district`, `city`, `uf` e `marketing_consent`. Outro campo (nome, e-mail, CPF) dá 403.
+- **PJ:** o site faz, nesta ordem:
+  1. `GET /company/retrieve/{company_id}/`, porque o `PUT` da empresa **não é parcial**;
+  2. `PUT /company/update/{company_id}/` com o objeto inteiro do retrieve, trocando só o endereço, `responsible_name`, `responsible_email`, `responsible_phone` e `site`. Reenviar um campo bloqueado com o mesmo valor é aceito. **Exceção: o `prices_list` fica fora do corpo.** O retrieve devolve a lista de preços num formato de leitura (`price_products`, preço "1,00"), e reenviá-la dá 403 "Sem permissão para alterar: prices_list." (visto em 30/11/2026 com um PJ real);
+  3. `PUT /user/update/{id}/` só com `phone` e `marketing_consent`;
+  4. `GET /user/retrieve/{id}/` para mostrar o que ficou salvo.
+- No PJ, o endereço mostrado e editado é o da empresa (o do `User` fica vazio).
+- O telefone do PJ existe em dois lugares independentes: `user.phone` ("Seu telefone com DDD") e `company.responsible_phone` ("Telefone do contato com DDD", na seção "Contato da empresa"). O cadastro grava o mesmo valor nos dois; depois, cada um é editado no seu campo.
+- No PJ, nome, e-mail e telefone do contato são obrigatórios; o site é opcional (`companyProfileSchema`).
+- **A conferir com um PJ real:** se o `PUT` da empresa responder 400, avisar o backend com o corpo enviado.
 
 ## Sessão no redesign
 

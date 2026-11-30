@@ -24,16 +24,21 @@ import { getSession } from "~/shared/lib/session";
 const digits = (value: string) => value.replace(/\D/g, "");
 
 export function toProfile(user: UserDetail): AccountProfile {
-	const company = user.company?.cnpj
+	const company = user.company
 		? {
+				id: user.company.id,
 				corporateName: user.company.corporate_name,
 				fantasyName: user.company.fantasy_name,
 				cnpj: user.company.cnpj,
 				stateRegistration: user.company.state_registration,
+				responsibleName: user.company.responsible_name,
+				responsibleEmail: user.company.responsible_email,
+				responsiblePhone: user.company.responsible_phone,
+				site: user.company.site,
 			}
 		: null;
 
-	const address = user.cep || !user.company?.cep ? user : user.company;
+	const address = user.company ?? user;
 
 	return {
 		id: user.id,
@@ -56,11 +61,6 @@ export function toProfile(user: UserDetail): AccountProfile {
 	};
 }
 
-const ADMIN_PROFILE = "3";
-
-const ownerFilter = (user: { id: string; profile: string }) =>
-	user.profile === ADMIN_PROFILE ? { user_id: user.id } : {};
-
 function requireSession() {
 	const session = getSession();
 	if (!session) throw new ApiError("Sua sessão expirou. Entre novamente.", 401);
@@ -76,8 +76,7 @@ export async function saveProfile(
 	profile: AccountProfile,
 	values: ProfileFormValues,
 ) {
-	const user = await accountApi.updateUser(profile.id, {
-		phone: digits(values.phone),
+	const address = {
 		cep: digits(values.zip),
 		street: values.street,
 		number_address: values.number,
@@ -85,10 +84,32 @@ export async function saveProfile(
 		district: values.district,
 		city: values.city,
 		uf: values.state,
+	};
+	const personal = {
+		phone: digits(values.phone),
 		marketing_consent: values.marketing,
-	});
+	};
 
-	return toProfile(user);
+	if (!profile.company) {
+		return toProfile(
+			await accountApi.updateUser(profile.id, { ...personal, ...address }),
+		);
+	}
+
+	const { prices_list: _pricesList, ...company } = await accountApi.getCompany(
+		profile.company.id,
+	);
+	await accountApi.updateCompany(profile.company.id, {
+		...company,
+		...address,
+		responsible_name: values.responsibleName,
+		responsible_email: values.responsibleEmail,
+		responsible_phone: digits(values.responsiblePhone),
+		site: values.site,
+	});
+	await accountApi.updateUser(profile.id, personal);
+
+	return toProfile(await accountApi.getUser(profile.id));
 }
 
 const orderErrors: Record<number, string> = {
@@ -113,11 +134,8 @@ async function callIdOf(orderId: string) {
 }
 
 export async function getQueries(filters: QueryFilters): Promise<QueryPage> {
-	const { user } = requireSession();
-	const list = await accountApi.listOrders({
-		...toOrderListParams(filters),
-		...ownerFilter(user),
-	});
+	requireSession();
+	const list = await accountApi.listOrders(toOrderListParams(filters));
 
 	const partial = list.results.filter(
 		(order) => order.status === "completed_partial",
@@ -258,10 +276,7 @@ export async function getWallet(filters: WalletFilters): Promise<WalletPage> {
 	const { user } = requireSession();
 	try {
 		const page = toWalletPage(
-			await accountApi.listWalletMovements({
-				...toWalletParams(filters),
-				...ownerFilter(user),
-			}),
+			await accountApi.listWalletMovements(toWalletParams(filters)),
 		);
 		if (page.balance !== null) return page;
 

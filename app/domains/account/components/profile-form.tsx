@@ -8,6 +8,7 @@ import { AccountSection } from "~/domains/account/components/account-section";
 import { saveProfile } from "~/domains/account/services/account.service";
 import type { AccountProfile } from "~/domains/account/types/account.types";
 import {
+	companyProfileSchema,
 	type ProfileFormInput,
 	type ProfileFormValues,
 	profileSchema,
@@ -56,6 +57,10 @@ const apiFields: Record<string, FieldPath<ProfileFormInput>> = {
 	district: "district",
 	city: "city",
 	uf: "state",
+	responsible_name: "responsibleName",
+	responsible_email: "responsibleEmail",
+	responsible_phone: "responsiblePhone",
+	site: "site",
 };
 
 type ReadOnlyFieldProps = {
@@ -99,6 +104,10 @@ function toFormValues(profile: AccountProfile): ProfileFormInput {
 		city: profile.city,
 		state: state ?? ("" as ProfileFormInput["state"]),
 		marketing: profile.marketingConsent,
+		responsibleName: profile.company?.responsibleName ?? "",
+		responsibleEmail: profile.company?.responsibleEmail ?? "",
+		responsiblePhone: formatPhone(profile.company?.responsiblePhone ?? ""),
+		site: profile.company?.site ?? "",
 	};
 }
 
@@ -106,7 +115,9 @@ export function ProfileForm({ profile }: { profile: AccountProfile }) {
 	const baseId = useId();
 	const [current, setCurrent] = useState(profile);
 	const form = useForm<ProfileFormInput, unknown, ProfileFormValues>({
-		resolver: zodResolver(profileSchema),
+		resolver: zodResolver(
+			profile.company ? companyProfileSchema : profileSchema,
+		),
 		defaultValues: toFormValues(profile),
 	});
 
@@ -167,7 +178,7 @@ export function ProfileForm({ profile }: { profile: AccountProfile }) {
 					<TextField
 						form={form}
 						name="phone"
-						label="Telefone com DDD"
+						label={company ? "Seu telefone com DDD" : "Telefone com DDD"}
 						as={PhoneInput}
 						type="tel"
 						inputMode="numeric"
@@ -180,7 +191,7 @@ export function ProfileForm({ profile }: { profile: AccountProfile }) {
 				<AccountSection
 					id={`${baseId}-empresa`}
 					title="Dados da empresa"
-					description="Para alterar os dados da empresa, fale com o atendimento."
+					description="Para alterar razão social, nome fantasia ou CNPJ, fale com o atendimento."
 				>
 					<FieldGroup className="grid gap-4 sm:grid-cols-2">
 						<ReadOnlyField
@@ -210,9 +221,52 @@ export function ProfileForm({ profile }: { profile: AccountProfile }) {
 				</AccountSection>
 			)}
 
+			{company && (
+				<AccountSection
+					id={`${baseId}-contato-empresa`}
+					title="Contato da empresa"
+					description="Quem responde pela empresa com a Checkauto."
+				>
+					<FieldGroup className="grid gap-4 sm:grid-cols-2">
+						<TextField
+							form={form}
+							name="responsibleName"
+							label="Nome do contato"
+							autoComplete="name"
+							className="sm:col-span-2"
+						/>
+						<TextField
+							form={form}
+							name="responsibleEmail"
+							label="E-mail do contato"
+							type="email"
+							autoComplete="email"
+						/>
+						<TextField
+							form={form}
+							name="responsiblePhone"
+							label="Telefone do contato com DDD"
+							as={PhoneInput}
+							type="tel"
+							inputMode="numeric"
+							autoComplete="tel-national"
+						/>
+						<TextField
+							form={form}
+							name="site"
+							label="Site (opcional)"
+							type="url"
+							inputMode="url"
+							autoComplete="url"
+							className="sm:col-span-2"
+						/>
+					</FieldGroup>
+				</AccountSection>
+			)}
+
 			<AccountSection
 				id={`${baseId}-endereco`}
-				title="Endereço"
+				title={company ? "Endereço da empresa" : "Endereço"}
 				description="Usado na nota fiscal das suas consultas."
 			>
 				<AddressFields form={form} showLegend={false} />

@@ -1,4 +1,5 @@
 import type {
+	CompanyDetail,
 	CreatedOrder,
 	CreateOrderBody,
 	OrderCheckout,
@@ -6,12 +7,14 @@ import type {
 	OrderList,
 	OrderListParams,
 	OrderStatement,
+	UpdateCompanyBody,
 	UpdateUserBody,
 	UserDetail,
 	WalletListParams,
 	WalletMovementList,
 } from "~/domains/account/types/account.types";
 import {
+	companyDetailSchema,
 	createdOrderSchema,
 	orderCheckoutSchema,
 	orderDetailSchema,
@@ -48,6 +51,19 @@ function parse<T>(
 	if (parsed.success) return parsed.data as T;
 
 	throw new ApiError(message, null);
+}
+
+export async function getCompany(id: string) {
+	const { data } = await api.get<unknown>(`/company/retrieve/${id}/`);
+	return parse<CompanyDetail>(
+		companyDetailSchema,
+		data,
+		"Não foi possível ler os dados da empresa. Tente novamente.",
+	);
+}
+
+export async function updateCompany(id: string, body: UpdateCompanyBody) {
+	await api.put<unknown>(`/company/update/${id}/`, body);
 }
 
 export async function listOrders(params: OrderListParams) {

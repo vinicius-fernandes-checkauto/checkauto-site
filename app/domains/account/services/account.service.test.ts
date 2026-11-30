@@ -21,6 +21,8 @@ import {
 vi.mock("~/domains/account/account.api", () => ({
 	getUser: vi.fn(),
 	updateUser: vi.fn(),
+	getCompany: vi.fn(),
+	updateCompany: vi.fn(),
 	getOrder: vi.fn(),
 	getOrderStatement: vi.fn(),
 	listOrders: vi.fn(),
@@ -79,6 +81,10 @@ const values = {
 	city: "São Paulo",
 	state: "SP" as const,
 	marketing: false,
+	responsibleName: "",
+	responsibleEmail: "",
+	responsiblePhone: "",
+	site: "",
 };
 
 beforeEach(() => {
@@ -100,49 +106,43 @@ describe("toProfile", () => {
 		});
 	});
 
-	it("traz os dados da empresa quando há CNPJ", () => {
-		const company = userDetailSchema.parse({
+	it("no PJ, traz a empresa e usa o endereço dela", () => {
+		const pj = userDetailSchema.parse({
 			...apiUser,
-			company: {
-				corporate_name: "Empresa de Teste Ltda",
-				fantasy_name: "Empresa de Teste",
-				cnpj: "00000000000000",
-				state_registration: null,
-			},
-		});
-
-		expect(toProfile(company).zip).toBe("01000000");
-
-		expect(toProfile(company).company).toEqual({
-			corporateName: "Empresa de Teste Ltda",
-			fantasyName: "Empresa de Teste",
-			cnpj: "00000000000000",
-			stateRegistration: "",
-		});
-	});
-});
-
-describe("toProfile com endereço na empresa", () => {
-	it("usa o endereço da empresa quando o do usuário vem vazio", () => {
-		const company = userDetailSchema.parse({
-			...apiUser,
+			cpf: null,
 			cep: null,
 			street: null,
 			uf: null,
 			company: {
+				id: 7,
 				corporate_name: "Empresa de Teste Ltda",
 				fantasy_name: "Empresa de Teste",
 				cnpj: "00000000000000",
+				state_registration: null,
+				responsible_name: "Contato Teste",
+				responsible_email: "contato@exemplo.com",
+				responsible_phone: "11922222222",
 				cep: "02000000",
 				street: "Rua da Empresa",
 				uf: "rj",
 			},
 		});
 
-		expect(toProfile(company)).toMatchObject({
+		expect(toProfile(pj)).toMatchObject({
 			zip: "02000000",
 			street: "Rua da Empresa",
 			state: "RJ",
+			company: {
+				id: "7",
+				corporateName: "Empresa de Teste Ltda",
+				fantasyName: "Empresa de Teste",
+				cnpj: "00000000000000",
+				stateRegistration: "",
+				responsibleName: "Contato Teste",
+				responsibleEmail: "contato@exemplo.com",
+				responsiblePhone: "11922222222",
+				site: "",
+			},
 		});
 	});
 });
@@ -170,6 +170,63 @@ describe("saveProfile", () => {
 			uf: "SP",
 			marketing_consent: false,
 		});
+		expect(accountApi.updateCompany).not.toHaveBeenCalled();
+	});
+
+	it("no PJ, manda a empresa inteira com endereço e contato novos, e só telefone e marketing para o usuário", async () => {
+		const pj = userDetailSchema.parse({
+			...apiUser,
+			cpf: null,
+			company: {
+				id: "c1",
+				corporate_name: "Empresa de Teste Ltda",
+				cnpj: "00000000000000",
+			},
+		});
+		const storedCompany = {
+			id: "c1",
+			corporate_name: "Empresa de Teste Ltda",
+			cnpj: "00000000000000",
+			balance: "0.00",
+			cep: "01000000",
+		};
+		vi.mocked(accountApi.getCompany)
+			.mockReset()
+			.mockResolvedValue({
+				...storedCompany,
+				prices_list: [{ id: "p1", price_products: [] }],
+			});
+		vi.mocked(accountApi.updateCompany).mockReset().mockResolvedValue();
+		vi.mocked(accountApi.getUser).mockResolvedValue(pj);
+
+		const saved = await saveProfile(toProfile(pj), {
+			...values,
+			responsibleName: "Contato Novo",
+			responsibleEmail: "novo@exemplo.com",
+			responsiblePhone: "(11) 93333-3333",
+			site: "https://exemplo.com",
+		});
+
+		expect(accountApi.getCompany).toHaveBeenCalledWith("c1");
+		expect(accountApi.updateCompany).toHaveBeenCalledWith("c1", {
+			...storedCompany,
+			cep: "02000000",
+			street: "Rua Nova",
+			number_address: "200",
+			complement: "",
+			district: "Bairro",
+			city: "São Paulo",
+			uf: "SP",
+			responsible_name: "Contato Novo",
+			responsible_email: "novo@exemplo.com",
+			responsible_phone: "11933333333",
+			site: "https://exemplo.com",
+		});
+		expect(accountApi.updateUser).toHaveBeenCalledWith("u1", {
+			phone: "11911111111",
+			marketing_consent: false,
+		});
+		expect(saved.company?.id).toBe("c1");
 	});
 });
 
@@ -272,36 +329,6 @@ describe("getQueries", () => {
 			[false, true],
 		]);
 		expect(accountApi.getOrder).toHaveBeenCalledTimes(2);
-		expect(accountApi.listOrders).toHaveBeenCalledWith(
-			expect.objectContaining({ page: 1, page_size: 10 }),
-		);
-		expect(
-			vi.mocked(accountApi.listOrders).mock.lastCall?.[0],
-		).not.toHaveProperty("user_id");
-	});
-
-	it("filtra pelo próprio usuário quando quem entrou é admin", async () => {
-		vi.mocked(getSession).mockReturnValueOnce({
-			...session,
-			user: { ...session.user, profile: "3" },
-		});
-		vi.mocked(accountApi.listOrders).mockResolvedValue({
-			count: 0,
-			results: [],
-		});
-
-		await getQueries({
-			busca: "",
-			situacao: "",
-			de: "",
-			ate: "",
-			pagina: 1,
-			itens: 10,
-		});
-
-		expect(accountApi.listOrders).toHaveBeenLastCalledWith(
-			expect.objectContaining({ user_id: "u1" }),
-		);
 	});
 });
 
@@ -436,9 +463,6 @@ describe("getWallet", () => {
 		expect(accountApi.listWalletMovements).toHaveBeenCalledWith(
 			expect.objectContaining({ page: 1, page_size: 10 }),
 		);
-		expect(
-			vi.mocked(accountApi.listWalletMovements).mock.lastCall?.[0],
-		).not.toHaveProperty("user_id");
 		expect(accountApi.getUser).not.toHaveBeenCalled();
 	});
 
@@ -453,24 +477,6 @@ describe("getWallet", () => {
 		});
 
 		expect((await getWallet(filters)).balance).toBe(12.5);
-	});
-
-	it("filtra a carteira pelo próprio usuário quando quem entrou é admin", async () => {
-		vi.mocked(getSession).mockReturnValueOnce({
-			...session,
-			user: { ...session.user, profile: "3" },
-		});
-		vi.mocked(accountApi.listWalletMovements).mockResolvedValue({
-			count: 0,
-			results: [],
-			summary: { balance: "0" },
-		});
-
-		await getWallet(filters);
-
-		expect(accountApi.listWalletMovements).toHaveBeenLastCalledWith(
-			expect.objectContaining({ user_id: session.user.id }),
-		);
 	});
 
 	it("explica o 403", async () => {

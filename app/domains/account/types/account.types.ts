@@ -1,6 +1,7 @@
 import type { z } from "zod";
 
 import type {
+	companyDetailSchema,
 	createdOrderSchema,
 	orderCheckoutSchema,
 	orderDetailSchema,
@@ -18,8 +19,7 @@ export type AccountUser = {
 
 export type UserDetail = z.infer<typeof userDetailSchema>;
 
-export type UpdateUserBody = {
-	phone: string;
+export type AddressBody = {
 	cep: string;
 	street: string;
 	number_address: string;
@@ -27,14 +27,33 @@ export type UpdateUserBody = {
 	district: string;
 	city: string;
 	uf: string;
+};
+
+export type UpdateUserBody = Partial<AddressBody> & {
+	phone: string;
 	marketing_consent: boolean;
 };
 
+export type CompanyDetail = z.infer<typeof companyDetailSchema>;
+
+export type UpdateCompanyBody = CompanyDetail &
+	AddressBody & {
+		responsible_name: string;
+		responsible_email: string;
+		responsible_phone: string;
+		site: string;
+	};
+
 export type AccountCompany = {
+	id: string;
 	corporateName: string;
 	fantasyName: string;
 	cnpj: string;
 	stateRegistration: string;
+	responsibleName: string;
+	responsibleEmail: string;
+	responsiblePhone: string;
+	site: string;
 };
 
 export type AccountProfile = {
@@ -143,7 +162,6 @@ export type CheckoutResult =
 	| { kind: "orders"; orderIds: string[] };
 
 export type OrderListParams = {
-	user_id?: string;
 	date_from: string;
 	date_to: string;
 	page: number;
@@ -155,7 +173,6 @@ export type OrderListParams = {
 export type WalletMovementList = z.infer<typeof walletMovementListSchema>;
 
 export type WalletListParams = {
-	user_id?: string;
 	date_from: string;
 	date_to: string;
 	page: number;

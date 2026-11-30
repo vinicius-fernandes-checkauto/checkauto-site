@@ -50,7 +50,7 @@ npx vitest run -t "<nome do teste>"             # um teste pelo nome
 - O Vitest só pega `app/**/*.test.ts` (não `.tsx`). Teste fica ao lado do arquivo testado.
 - `.env.example` vai para o git e tem **só nomes e comentários, nunca valores** (nem chaves públicas). Os valores ficam no `.env` local de cada um. Prefixo `VITE_` vai para o bundle do navegador: segredo nunca leva `VITE_`.
 - O `build` copia `build/client/__spa-fallback.html` para `404.html`, que é a página de erro servida pela Vercel.
-- `robots.txt` é arquivo fixo em `public/`. O sitemap entra no lançamento como resource route pré-renderizada (`app/routes/sitemap[.]xml.ts` com `loader` que devolve o XML), como a documentação do React Router orienta.
+- `robots.txt` é arquivo fixo em `public/` e aponta para o sitemap. O sitemap é uma resource route pré-renderizada (`app/routes/sitemap[.]xml.ts`, com `loader` que devolve o XML montado por `sitemapXml` de `~/shared/lib/sitemap`). Página pública nova e indexável entra na lista `pages` dessa rota; páginas `noIndex`, de login e da conta ficam fora.
 - Metadados de SEO: `seo({ title, description, path, image, noIndex })` de `~/shared/lib/seo` devolve título, description, canonical, Open Graph e Twitter. Use no `meta` das rotas. A Organization (JSON-LD) já sai no `root.tsx`.
 - `vercel.json` manda `X-Robots-Tag: noindex, nofollow` em tudo: o redesign ainda não deve ser indexado. Não remova sem o dono pedir.
 

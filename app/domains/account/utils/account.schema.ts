@@ -7,10 +7,13 @@ import { plateSchema } from "~/shared/utils/plate";
 
 const digits = (value: string) => value.replace(/\D/g, "");
 
-export const profileSchema = z.object({
-	phone: z.string().refine((value) => /^\d{10,11}$/.test(digits(value)), {
-		error: "Informe o telefone com DDD.",
-	}),
+const phone = (message: string) =>
+	z.string().refine((value) => /^\d{10,11}$/.test(digits(value)), {
+		error: message,
+	});
+
+const personalFields = {
+	phone: phone("Informe o telefone com DDD."),
 	zip: z.string().refine((value) => digits(value).length === 8, {
 		error: "Informe um CEP válido.",
 	}),
@@ -21,6 +24,28 @@ export const profileSchema = z.object({
 	city: z.string().trim().min(2, { error: "Informe a cidade." }),
 	state: z.enum(brazilianStates, { error: "Escolha a UF." }),
 	marketing: z.boolean(),
+};
+
+export const profileSchema = z.object({
+	...personalFields,
+	responsibleName: z.string(),
+	responsibleEmail: z.string(),
+	responsiblePhone: z.string(),
+	site: z.string(),
+});
+
+export const companyProfileSchema = z.object({
+	...personalFields,
+	responsibleName: z
+		.string()
+		.trim()
+		.min(3, { error: "Informe o nome do contato." }),
+	responsibleEmail: z
+		.string()
+		.trim()
+		.pipe(z.email({ error: "Informe um e-mail válido." })),
+	responsiblePhone: phone("Informe o telefone do contato com DDD."),
+	site: z.string().trim(),
 });
 
 export type ProfileFormInput = z.input<typeof profileSchema>;
@@ -47,10 +72,17 @@ export const userDetailSchema = z.object({
 	uf: text,
 	company: z
 		.object({
+			id: z.coerce.string().min(1),
 			corporate_name: text,
 			fantasy_name: text,
 			cnpj: text,
 			state_registration: text,
+			municipal_registration: text,
+			business_area: text,
+			responsible_name: text,
+			responsible_email: text,
+			responsible_phone: text,
+			site: text,
 			cep: text,
 			street: text,
 			number_address: text,
@@ -64,6 +96,10 @@ export const userDetailSchema = z.object({
 	balance: z.coerce.string().nullish(),
 	terms_accepted_version: text,
 	terms_accepted_at: text,
+});
+
+export const companyDetailSchema = z.looseObject({
+	id: z.coerce.string().min(1),
 });
 
 export const passwordSchema = z
