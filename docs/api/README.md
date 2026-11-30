@@ -68,6 +68,7 @@ O Swagger descreve só o acesso ("Perfil 4 vê e cria só os próprios pedidos; 
 
 | Parâmetro              | O que o site envia                                                                                                                 |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `user_id`              | só quando quem está logado é admin (perfil 3): o `id` dele, para não ver pedidos de outros clientes. O perfil 4 não manda, o backend já filtra pelo usuário logado (combinado com o backend em 30/11/2026) |
 | `page`                 | a página atual, começando em 1                                                                                                     |
 | `page_size`            | 10, 20 ou 50, conforme "Por página"                                                                                                |
 | `search`               | o texto da busca (placa, chassi ou código), sem espaços nas pontas; só com 2 caracteres ou mais                                    |
@@ -123,7 +124,7 @@ Enquanto espera, o botão "Ver extrato" fica desabilitado, com o ícone girando,
 
 Integrado em 27/11/2026 (`/conta/transacoes`). É o "Histórico de Saldos" do Corp (`src/pages/Wallet/BalanceHistory/`), que lá é só do admin; aqui é a visão do próprio cliente.
 
-- **Acesso:** o perfil 4 vê só a carteira que paga as consultas dele. O site **não** manda `user_id` nem `company_id` (o backend responde 403 mesmo com o próprio id).
+- **Acesso:** o perfil 4 vê só a carteira que paga as consultas dele e não manda `user_id` nem `company_id` (o backend já filtra pelo usuário logado e responde 403 se o perfil 4 mandar filtro de dono). Quando quem está logado é admin (perfil 3), o site manda `user_id` com o próprio `id`, para não mostrar carteiras de outros clientes (combinado com o backend em 30/11/2026). Regra em `ownerFilter`, `account.service.ts`.
 - **Parâmetros:** `date_from`, `date_to` (`AAAA-MM-DD`), `page`, `page_size`. Mesmo período padrão e limite do histórico de consultas (12 meses), e os mesmos itens por página (10, 20, 50). Na URL: `?de=`, `?ate=`, `?pagina=`, `?itens=`.
 - **Resposta** (formato vindo do Corp; o Swagger não descreve): `content.count`, `content.results[]` e `content.summary.balance`. Cada movimento: `id`, `type`, `origin` (`manual`/`automatic`), `amount` (com sinal), `balance_after`, `reason`, `created_at`. O site não usa `category`, `changed_by` nem `client` (são do admin).
 - **Rótulos de `type`:** `credit_order` Crédito por pedido, `credit_manual` Crédito manual, `debit_call` Débito de consulta, `refund` Estorno, `adjustment` Ajuste, `limit_change` Alteração de limite, `period_reset` Virada de período, `opening` Saldo inicial. Tipo desconhecido aparece com o texto cru.
@@ -139,7 +140,7 @@ O Swagger não descreve o corpo nem a resposta dessas duas rotas. A tela e o flu
 - **Carrinho:** fica no `sessionStorage` (`checkauto:cart`, em `app/shared/lib/cart.ts`), então sobrevive à ida para o login. Entram itens pela Nova consulta, pela página do pacote e pela seção de pacotes da home. Placa repetida troca o pacote em vez de duplicar. Os itens de demonstração saíram.
 - **Sem login:** o botão vira "Entrar para finalizar" e leva para `/entrar?voltar=/carrinho`. Depois do login (e-mail ou Google), o site volta para o carrinho. O `voltar` só aceita caminho do próprio site (`/…`, nunca `//…`).
 - **Com login, "Finalizar compra":**
-  1. Um `POST /order/create/` por placa, com o corpo suposto `{ plate, product_id }`. O `product_id` vem das variáveis `VITE_STRIPE_PRODUCT_*` (seção Stripe abaixo); sem a variável, o site avisa "Um dos pacotes está indisponível no momento" e não chama a API. Da resposta, o site lê só o `id`.
+  1. Um `POST /order/create/` por placa, com o corpo suposto `{ plate, product_id }`. O `product_id` vem das variáveis `VITE_PRODUCT_ID_*` (seção Stripe abaixo); sem a variável, o site avisa "Um dos pacotes está indisponível no momento" e não chama a API. Da resposta, o site lê só o `id`.
   2. Com **uma** placa: `POST /order/checkout/{id}/` (sem corpo) e redireciona para o link da resposta. O site aceita `checkout_url`, `url` ou `session_url`; sem link, mostra "Não foi possível abrir o pagamento".
   3. Com **várias** placas: como o checkout é por pedido, cria todos e leva para o histórico filtrado em "Aguardando pagamento", onde cada um tem "Pagar".
   4. O carrinho é esvaziado quando os pedidos são criados. Se só parte deles for criada, a mensagem diz quantos entraram e qual placa falhou.
@@ -185,17 +186,17 @@ integralmente pelo backend.
 
 ## Stripe: produtos dos pacotes
 
-Cada pacote corresponde a um `product_id` da Stripe, em variáveis de ambiente (pedido do backend em 27/11/2026):
+Cada pacote corresponde a um `product_id`, o UUID do `Product` no backend, em variáveis de ambiente (pedido do backend em 27/11/2026; nomes trocados de `VITE_STRIPE_PRODUCT_*` para `VITE_PRODUCT_ID_*` em 30/11/2026, porque o valor não é da Stripe):
 
-| Pacote             | Variável                       |
-| ------------------ | ------------------------------ |
-| Checkauto Standard | `VITE_STRIPE_PRODUCT_STANDARD` |
-| Checkauto Master   | `VITE_STRIPE_PRODUCT_MASTER`   |
-| Checkauto Plus     | `VITE_STRIPE_PRODUCT_PLUS`     |
+| Pacote             | Variável                   |
+| ------------------ | -------------------------- |
+| Checkauto Standard | `VITE_PRODUCT_ID_STANDARD` |
+| Checkauto Master   | `VITE_PRODUCT_ID_MASTER`   |
+| Checkauto Plus     | `VITE_PRODUCT_ID_PLUS`     |
 
 - Os nomes estão no `.env.example`; os valores ficam no `.env` local e na Vercel. Levam `VITE_` porque o `product_id` não é segredo.
-- `stripeProductId(planId)` em `app/shared/lib/stripe-products.ts` devolve o `product_id` do pacote (`checkauto-standard`, `checkauto-master`, `checkauto-plus`) ou `null` se a variável estiver vazia.
-- Usado no `POST /order/create/` como `product_id` (nome suposto; ver "Compra" acima). O que vai para a Stripe é o `id` do pedido. O `product_id` é o UUID do `Product` do backend, não o `prod_…` da Stripe (confirmado em 30/11/2026). Os valores não existem na Vercel.
+- `productIdFor(planId)` em `app/shared/lib/product-ids.ts` devolve o `product_id` do pacote (`checkauto-standard`, `checkauto-master`, `checkauto-plus`) ou `null` se a variável estiver vazia.
+- Usado no `POST /order/create/` como `product_id` (nome suposto; ver "Compra" acima). O que vai para a Stripe é o `id` do pedido. O `product_id` é o UUID do `Product` do backend, não o `prod_…` da Stripe (confirmado em 30/11/2026). Na Vercel, as três variáveis precisam existir no ambiente de produção (o valor entra no build).
 - **Teste (30/11/2026):** o backend passou o produto "Combo Voucher" (`57775234-eaa5-4fd9-9db9-62a8979691af`, R$ 10,00 no backend, com extrato). No `.env` local, as três variáveis apontam para ele. Por isso, no teste, a Stripe cobra R$ 10,00 enquanto o site mostra o preço do pacote.
 - **Pacotes estáticos por enquanto (decisão de 30/11/2026):** nome, preço, itens, ordem e selo continuam em `app/content/plans.ts`. O backend vai criar, na próxima sprint, uma rota que lista os produtos disponíveis para o usuário web. Quando existir, o site passa a ler dela ao menos o `id`, o preço e se o pacote está ativo, para o valor mostrado ser o valor cobrado. Hoje `GET /product/list/` é pública, mas traz todos os produtos (internos e de teste) e não marca quais são pacotes do site.
 - **Pedido com admin:** o `POST /order/create/` com um usuário perfil 3 responde "Informe user_id: o administrador cria por um cliente." O site é só para o cliente (perfil 4) e não envia `user_id`.

@@ -9,7 +9,7 @@ import {
 } from "~/domains/account/services/account.service";
 import { toApiError } from "~/shared/lib/api";
 import { type CartItem, clearCart } from "~/shared/lib/cart";
-import { stripeProductId } from "~/shared/lib/stripe-products";
+import { productIdFor } from "~/shared/lib/product-ids";
 
 export function useCheckout() {
 	const navigate = useNavigate();
@@ -22,7 +22,7 @@ export function useCheckout() {
 			const result = await placeOrders(
 				items.map((item) => ({
 					plate: item.plate,
-					productId: stripeProductId(item.planId),
+					productId: productIdFor(item.planId),
 				})),
 			);
 			clearCart();

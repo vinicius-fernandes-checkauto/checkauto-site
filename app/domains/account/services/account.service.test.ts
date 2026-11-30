@@ -272,6 +272,36 @@ describe("getQueries", () => {
 			[false, true],
 		]);
 		expect(accountApi.getOrder).toHaveBeenCalledTimes(2);
+		expect(accountApi.listOrders).toHaveBeenCalledWith(
+			expect.objectContaining({ page: 1, page_size: 10 }),
+		);
+		expect(
+			vi.mocked(accountApi.listOrders).mock.lastCall?.[0],
+		).not.toHaveProperty("user_id");
+	});
+
+	it("filtra pelo próprio usuário quando quem entrou é admin", async () => {
+		vi.mocked(getSession).mockReturnValueOnce({
+			...session,
+			user: { ...session.user, profile: "3" },
+		});
+		vi.mocked(accountApi.listOrders).mockResolvedValue({
+			count: 0,
+			results: [],
+		});
+
+		await getQueries({
+			busca: "",
+			situacao: "",
+			de: "",
+			ate: "",
+			pagina: 1,
+			itens: 10,
+		});
+
+		expect(accountApi.listOrders).toHaveBeenLastCalledWith(
+			expect.objectContaining({ user_id: "u1" }),
+		);
 	});
 });
 
@@ -406,6 +436,9 @@ describe("getWallet", () => {
 		expect(accountApi.listWalletMovements).toHaveBeenCalledWith(
 			expect.objectContaining({ page: 1, page_size: 10 }),
 		);
+		expect(
+			vi.mocked(accountApi.listWalletMovements).mock.lastCall?.[0],
+		).not.toHaveProperty("user_id");
 		expect(accountApi.getUser).not.toHaveBeenCalled();
 	});
 
@@ -420,6 +453,24 @@ describe("getWallet", () => {
 		});
 
 		expect((await getWallet(filters)).balance).toBe(12.5);
+	});
+
+	it("filtra a carteira pelo próprio usuário quando quem entrou é admin", async () => {
+		vi.mocked(getSession).mockReturnValueOnce({
+			...session,
+			user: { ...session.user, profile: "3" },
+		});
+		vi.mocked(accountApi.listWalletMovements).mockResolvedValue({
+			count: 0,
+			results: [],
+			summary: { balance: "0" },
+		});
+
+		await getWallet(filters);
+
+		expect(accountApi.listWalletMovements).toHaveBeenLastCalledWith(
+			expect.objectContaining({ user_id: session.user.id }),
+		);
 	});
 
 	it("explica o 403", async () => {

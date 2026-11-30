@@ -56,6 +56,11 @@ export function toProfile(user: UserDetail): AccountProfile {
 	};
 }
 
+const ADMIN_PROFILE = "3";
+
+const ownerFilter = (user: { id: string; profile: string }) =>
+	user.profile === ADMIN_PROFILE ? { user_id: user.id } : {};
+
 function requireSession() {
 	const session = getSession();
 	if (!session) throw new ApiError("Sua sessão expirou. Entre novamente.", 401);
@@ -108,8 +113,11 @@ async function callIdOf(orderId: string) {
 }
 
 export async function getQueries(filters: QueryFilters): Promise<QueryPage> {
-	requireSession();
-	const list = await accountApi.listOrders(toOrderListParams(filters));
+	const { user } = requireSession();
+	const list = await accountApi.listOrders({
+		...toOrderListParams(filters),
+		...ownerFilter(user),
+	});
 
 	const partial = list.results.filter(
 		(order) => order.status === "completed_partial",
@@ -250,7 +258,10 @@ export async function getWallet(filters: WalletFilters): Promise<WalletPage> {
 	const { user } = requireSession();
 	try {
 		const page = toWalletPage(
-			await accountApi.listWalletMovements(toWalletParams(filters)),
+			await accountApi.listWalletMovements({
+				...toWalletParams(filters),
+				...ownerFilter(user),
+			}),
 		);
 		if (page.balance !== null) return page;
 

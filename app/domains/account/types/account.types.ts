@@ -143,6 +143,7 @@ export type CheckoutResult =
 	| { kind: "orders"; orderIds: string[] };
 
 export type OrderListParams = {
+	user_id?: string;
 	date_from: string;
 	date_to: string;
 	page: number;
@@ -154,6 +155,7 @@ export type OrderListParams = {
 export type WalletMovementList = z.infer<typeof walletMovementListSchema>;
 
 export type WalletListParams = {
+	user_id?: string;
 	date_from: string;
 	date_to: string;
 	page: number;
