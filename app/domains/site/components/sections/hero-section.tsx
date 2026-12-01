@@ -210,32 +210,21 @@ export function HeroSection() {
 						para uma decisão segura.
 					</h1>
 
-					<p
-						style={{ animationDelay: "240ms" }}
-						className={cn(
-							enter,
-							"max-w-[42ch] text-lg text-muted-foreground lg:[@media(max-height:660px)]:text-sm lg:[@media(min-height:661px)_and_(max-height:820px)]:text-base",
-						)}
-					>
-						Faça uma consulta Checkauto e receba, em instantes, o histórico
-						completo do veículo.
-					</p>
-
 					<div
-						style={{ animationDelay: "360ms" }}
+						style={{ animationDelay: "240ms" }}
 						className={cn(enter, "flex flex-col")}
 					>
 						<PlateForm inputId={HERO_PLATE_INPUT_ID} />
 						<Link
 							to="/ainda-nao-tenho-placa"
-							className="-mt-1 inline-flex min-h-11 w-fit items-center self-center px-5 text-sm/5.5 font-medium text-heading underline decoration-1 underline-offset-4 hover:text-highlight hover:decoration-2 sm:self-start"
+							className="mt-2 inline-flex min-h-11 w-fit items-center self-center px-5 text-sm/5.5 font-medium text-heading underline decoration-1 underline-offset-4 hover:text-highlight hover:decoration-2 sm:self-start"
 						>
 							Ainda não tenho a placa
 						</Link>
 					</div>
 
 					<ul
-						style={{ animationDelay: "480ms" }}
+						style={{ animationDelay: "360ms" }}
 						className={cn(
 							enter,
 							"grid max-w-md auto-rows-fr grid-cols-3 gap-2 sm:gap-2.5",
