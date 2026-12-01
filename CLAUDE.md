@@ -208,7 +208,7 @@ Use **só os tokens semânticos do shadcn** definidos em `:root` do `app/app.css
 - **Select** (`~/shared/components/ui/select`). **Nunca use `<select>` nativo:** lista de opções é sempre o `Select` do shadcn, com `Controller` (`value={field.value}` e `onValueChange={field.onChange}`).
 - **BrandAvatar** (`~/shared/components/brand-avatar`): iniciais sobre azul com o arco verde da marca em volta. O tamanho vem pelo `className`, e o arco e o texto acompanham.
 - **CheckautoLogo**: `variant="default" | "white"`.
-- **LicensePlate** (`~/shared/components/license-plate`): moldura de placa Mercosul (faixa azul "BRASIL" e borda azul-marinho). Recebe o conteúdo como `children`: o `input` no `PlateForm` e o texto animado na prévia de "Como funciona". Placa nova na interface usa este componente.
+- **LicensePlate** (`~/shared/components/license-plate`): moldura de placa Mercosul (faixa azul "BRASIL" e borda azul-marinho). Recebe o conteúdo como `children`. Hoje só a prévia de "Como funciona" usa; o campo de placa do `PlateForm` **não** usa a moldura (pedido do Vitor em 01/12/2026): é o campo arredondado com o selo "BR".
 - **PlanBadge** (`~/shared/components/plan-badge`): selo do pacote recomendado; o texto vem de `recommendedPlanLabel` em `~/content/plans`.
 - **HeaderCart** (site), **AccountMenu** (conta), **AccountPageHeader** (título, descrição e ação das páginas da conta).
 - Campos de formulário: `h-11 rounded-full border-border bg-card px-4.5 text-sm`, com label acima (`px-1 text-sm font-medium`) e erro embaixo em `text-destructive`.
