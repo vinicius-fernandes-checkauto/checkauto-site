@@ -1,7 +1,7 @@
 import { useRevalidator } from "react-router";
 
 import { AccountPageHeader } from "~/domains/account/components/account-page-header";
-import { BalanceCard } from "~/domains/account/components/balance-card";
+// import { BalanceCard } from "~/domains/account/components/balance-card";
 import { WalletHistory } from "~/domains/account/components/wallet-history";
 import { getWallet } from "~/domains/account/services/account.service";
 import { loadWalletSearchParams } from "~/domains/account/utils/wallet";
@@ -40,7 +40,7 @@ export function HydrateFallback() {
 export default function AccountTransactions({
 	loaderData,
 }: Route.ComponentProps) {
-	const { movements, total, balance, error } = loaderData;
+	const { movements, total, error } = loaderData;
 	const revalidator = useRevalidator();
 
 	return (
@@ -69,7 +69,7 @@ export default function AccountTransactions({
 				</div>
 			) : (
 				<>
-					<BalanceCard balance={balance} />
+					{/* <BalanceCard balance={balance} /> */}
 					<WalletHistory movements={movements} total={total} />
 				</>
 			)}
