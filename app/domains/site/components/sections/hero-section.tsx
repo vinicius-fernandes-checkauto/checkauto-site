@@ -250,7 +250,7 @@ export function HeroSection() {
 				</div>
 
 				<div className="flex min-w-0 flex-col gap-3 lg:static">
-					<p className="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-heading lg:absolute lg:top-[calc(50%+var(--mh)/2+0.75rem)] lg:right-[calc(var(--mw)/2)] lg:translate-x-1/2">
+					<p className="flex items-center gap-2 text-sm whitespace-nowrap text-heading lg:absolute lg:top-[calc(50%+var(--mh)/2+0.75rem)] lg:right-[calc(var(--mw)/2)] lg:translate-x-1/2">
 						<span
 							aria-hidden="true"
 							className="size-3 shrink-0 rounded-full bg-brand-blue shadow-md ring-3 shadow-brand-blue-dark/35 ring-white"

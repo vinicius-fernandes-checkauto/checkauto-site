@@ -109,7 +109,7 @@ export function HowSection() {
 			aria-labelledby="como-funciona-titulo"
 			className="relative isolate w-full overflow-hidden bg-brand-blue-dark text-white lg:flex lg:min-h-svh lg:items-center"
 		>
-			<Arc className="top-72 -right-76 -z-10 w-160 -rotate-40 bg-brand-green/6 max-lg:hidden" />
+			<Arc className="-top-48 -right-76 -z-10 w-160 -rotate-40 bg-brand-green/6 max-lg:hidden" />
 			<Arc className="-bottom-64 -left-56 -z-10 w-140 rotate-160 bg-white/4 max-lg:hidden" />
 
 			<div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 px-4 py-16 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:py-10">

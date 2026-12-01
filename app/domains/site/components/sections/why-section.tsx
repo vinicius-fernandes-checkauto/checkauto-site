@@ -1,25 +1,16 @@
-import { Arc } from "~/domains/site/components/arc";
 import { ClientsCarousel } from "~/domains/site/components/clients-carousel";
 import { SectionEyebrow } from "~/domains/site/components/section-eyebrow";
 import { WhyNumbers } from "~/domains/site/components/sections/why-numbers";
-import { IconBadge } from "~/shared/components/icon-badge";
-import {
-	FileTextIcon,
-	FlagIcon,
-	LandmarkIcon,
-} from "~/shared/components/icons";
 import { cn } from "~/shared/lib/utils";
 
-const sources = ["SENATRAN", "DETRANs", "PRODESP", "e outros"];
+const sources = ["SENATRAN", "DETRANs", "PRODESP", "outros"];
 
 const card =
-	"relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl p-6 transition-transform duration-200 hover:scale-102 sm:rounded-4xl lg:gap-4 lg:p-5";
+	"relative flex flex-col justify-between gap-5 overflow-hidden rounded-3xl p-5 transition-transform duration-200 hover:scale-102 lg:gap-3";
 
 export function WhySection() {
 	return (
 		<div className="relative isolate overflow-hidden bg-background">
-			<Arc className="-top-64 -right-72 w-152 rotate-200 bg-brand-green/15 max-lg:w-96" />
-
 			<section
 				id="por-que-checkauto"
 				aria-labelledby="por-que-checkauto-titulo"
@@ -38,61 +29,38 @@ export function WhySection() {
 					</div>
 
 					<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.7fr)]">
-						<li className={cn(card, "min-h-56 bg-brand-blue text-white")}>
-							<Arc className="-right-32 -bottom-40 z-0 w-72 bg-brand-green/20" />
-							<IconBadge className="relative bg-brand-green text-brand-blue">
-								<FlagIcon aria-hidden="true" />
-							</IconBadge>
-							<div className="relative flex flex-col gap-2.5">
-								<strong className="text-6xl/none flex flex-col gap-1.5 font-medium tracking-tighter text-brand-green">
-									<span className="text-base/none font-medium tracking-normal text-white">
-										Desde
-									</span>
+						<li className={cn(card, "min-h-44 bg-brand-blue text-white")}>
+							<div className="flex flex-col gap-1">
+								<span className="text-sm font-medium text-mist">Desde</span>
+								<strong className="text-6xl/none font-normal tracking-tight">
 									2000
 								</strong>
-								<p className="text-base/6 text-mist">
-									Lançamos o primeiro site de consultas veiculares do Brasil
-									aberto ao público.
-								</p>
 							</div>
+							<p className="max-w-[24ch] text-sm/5 font-medium">
+								Lançamos o primeiro site de consultas veiculares do Brasil
+								aberto ao público
+							</p>
 						</li>
 
-						<li className={cn(card, "min-h-56 bg-brand-green text-brand-blue")}>
-							<IconBadge className="bg-brand-blue text-brand-green">
-								<FileTextIcon aria-hidden="true" />
-							</IconBadge>
-							<div className="flex flex-col gap-4">
-								<div className="flex flex-col gap-1.5">
-									<strong className="text-6xl/none font-medium tracking-tighter">
-										+40
-									</strong>
-									<h3 className="text-lg/snug font-semibold tracking-tight">
-										informações em um extrato completo
-									</h3>
-								</div>
-								<div className="flex flex-col gap-2 border-t border-brand-blue/15 pt-4">
-									<h3 className="flex items-center gap-2 text-sm font-semibold">
-										<LandmarkIcon aria-hidden="true" className="size-4" />
-										Fontes oficiais, em tempo real
-									</h3>
-									<ul className="flex flex-wrap gap-1.5">
-										{sources.map((source) => (
-											<li
-												key={source}
-												className="rounded-full bg-brand-blue/10 px-2.5 py-1 text-xs font-semibold"
-											>
-												{source}
-											</li>
-										))}
-									</ul>
-								</div>
+						<li className={cn(card, "min-h-44 bg-brand-green text-brand-blue")}>
+							<div className="flex flex-col gap-2">
+								<strong className="text-6xl/none font-normal tracking-tight">
+									+40
+								</strong>
+								<h3 className="max-w-[20ch] text-sm/5 font-medium">
+									Informações em um extrato completo
+								</h3>
+							</div>
+							<div className="flex flex-col gap-1 text-sm/5 font-medium">
+								<h3>Fontes oficiais em tempo real</h3>
+								<p className="uppercase">{sources.join(" • ")}</p>
 							</div>
 						</li>
 
 						<li
 							className={cn(
 								card,
-								"justify-center border border-border bg-card sm:col-span-2 lg:col-span-1",
+								"justify-center bg-card sm:col-span-2 lg:col-span-1",
 							)}
 						>
 							<h3 className="text-center text-sm/5 font-medium text-heading">
@@ -103,7 +71,7 @@ export function WhySection() {
 						</li>
 					</ul>
 
-					<div className="pt-6 lg:pt-4">
+					<div className="pt-8 lg:pt-10">
 						<WhyNumbers />
 					</div>
 				</div>

@@ -6,7 +6,6 @@ type Stat = {
 	value: number;
 	prefix?: string;
 	suffix?: string;
-	fill: number;
 	before: string;
 	highlight: string;
 	after?: string;
@@ -16,7 +15,6 @@ const stats: Stat[] = [
 	{
 		value: 1,
 		suffix: "º",
-		fill: 100,
 		before: "",
 		highlight: "site de consultas",
 		after: " do país, aberto ao público",
@@ -25,7 +23,6 @@ const stats: Stat[] = [
 		value: 400,
 		prefix: "+",
 		suffix: " mil",
-		fill: 80,
 		before: "",
 		highlight: "clientes",
 		after: " atendidos",
@@ -34,7 +31,6 @@ const stats: Stat[] = [
 		value: 150,
 		prefix: "+",
 		suffix: " mi",
-		fill: 100,
 		before: "de ",
 		highlight: "registros",
 		after: " na nossa base de dados",
@@ -43,7 +39,6 @@ const stats: Stat[] = [
 		value: 800,
 		prefix: "+",
 		suffix: " mil",
-		fill: 90,
 		before: "",
 		highlight: "consultas realizadas",
 		after: " por mês",
@@ -63,9 +58,10 @@ export function WhyNumbers() {
 			mm.add(MOTION_OK, () => {
 				const trigger = { trigger: "[data-stats]", start: "top 80%" };
 
-				gsap.from("[data-bar]", {
-					height: 0,
-					duration: 1.6,
+				gsap.from("[data-line]", {
+					scaleX: 0,
+					transformOrigin: "left center",
+					duration: 1.2,
 					ease: "power3.out",
 					stagger: 0.12,
 					scrollTrigger: trigger,
@@ -94,38 +90,30 @@ export function WhyNumbers() {
 		<div ref={scope}>
 			<ul
 				data-stats
-				className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+				className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
 				aria-label="Checkauto em números"
 			>
 				{stats.map((stat, index) => (
-					<li key={stat.highlight} className="flex gap-6">
-						<div
+					<li
+						key={stat.highlight}
+						className="flex flex-col gap-3 rounded-3xl bg-card p-5 lg:p-6"
+					>
+						<span
 							aria-hidden="true"
-							className="relative ml-2 h-36 w-13 shrink-0 lg:h-24"
+							data-line
+							className="h-1 w-8 rounded-full bg-brand-green"
+						/>
+						<strong
+							data-count={index}
+							className="text-3xl/none font-medium tracking-tight text-heading tabular-nums"
 						>
-							<span className="absolute inset-0 rounded-2xl bg-brand-blue/6" />
-							<span
-								data-bar
-								style={{ height: `${stat.fill}%` }}
-								className="absolute inset-x-0 bottom-0 rounded-2xl bg-brand-green"
-							/>
-							<span className="absolute top-3 -left-2 h-36 w-13 rounded-2xl border-2 border-brand-blue lg:h-24" />
-						</div>
-						<div className="flex flex-col gap-3 pt-1">
-							<strong
-								data-count={index}
-								className="text-4xl/none font-medium tracking-tighter text-heading tabular-nums"
-							>
-								{format(stat, stat.value)}
-							</strong>
-							<p className="text-sm/[1.375rem] font-medium text-heading">
-								{stat.before}
-								<span className="rounded-md bg-brand-green/18 px-1.5 py-px">
-									{stat.highlight}
-								</span>
-								{stat.after}
-							</p>
-						</div>
+							{format(stat, stat.value)}
+						</strong>
+						<p className="text-sm/5.5 text-muted-foreground">
+							{stat.before}
+							<span className="font-medium text-heading">{stat.highlight}</span>
+							{stat.after}
+						</p>
 					</li>
 				))}
 			</ul>
