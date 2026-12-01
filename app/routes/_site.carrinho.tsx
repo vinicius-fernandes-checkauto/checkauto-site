@@ -61,7 +61,7 @@ export default function Cart() {
 
 	const signedOut = status === "unauthenticated";
 	const checkoutLabel = pending
-		? "Abrindo pagamento…"
+		? "Preparando pagamento…"
 		: signedOut
 			? "Entrar para finalizar"
 			: "Finalizar compra";

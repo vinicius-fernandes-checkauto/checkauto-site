@@ -159,7 +159,7 @@ function PayButton({ query, paying, onPay }: PayButtonProps) {
 			{loading && (
 				<LoaderCircleIcon aria-hidden="true" className="animate-spin" />
 			)}
-			{loading ? "Abrindo…" : "Pagar"}
+			{loading ? "Preparando…" : "Pagar"}
 			<span className="sr-only"> o pedido da placa {query.plate}</span>
 		</Button>
 	);

@@ -231,7 +231,7 @@ export function OrderDetail({ order }: { order: OrderView }) {
 										className="animate-spin"
 									/>
 								)}
-								{paying === order.id ? "Abrindo pagamento…" : "Pagar agora"}
+								{paying === order.id ? "Preparando pagamento…" : "Pagar agora"}
 							</Button>
 						)}
 						{order.canCancel && <CancelOrderButton order={order} />}
