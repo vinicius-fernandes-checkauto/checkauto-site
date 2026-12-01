@@ -7,6 +7,7 @@ import {
 	BanIcon,
 	FileTextIcon,
 	GavelIcon,
+	InfoIcon,
 	LandmarkIcon,
 	type LucideIcon,
 	ReceiptTextIcon,
@@ -185,46 +186,56 @@ export function DataSection() {
 						className="w-full mix-blend-multiply"
 					/>
 
-					<ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11.5rem),1fr))] gap-x-3 gap-y-4 lg:grid-cols-2 xl:[@media(min-height:770px)]:block">
-						{topics.map(({ id, title, icon: Icon, position, reversed }) => {
-							const isOpen = openId === id;
+					<div className="flex min-w-0 flex-col gap-5">
+						<ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11.5rem),1fr))] gap-x-3 gap-y-4 lg:grid-cols-2 xl:[@media(min-height:770px)]:block">
+							{topics.map(({ id, title, icon: Icon, position, reversed }) => {
+								const isOpen = openId === id;
 
-							return (
-								<li
-									key={id}
-									className={cn(
-										"xl:[@media(min-height:770px)]:absolute",
-										position,
-									)}
-								>
-									<button
-										id={`${panelId(id)}-botao`}
-										type="button"
-										aria-expanded={isOpen}
-										aria-controls={isDesktop ? panelId(id) : undefined}
-										aria-haspopup={isDesktop ? undefined : "dialog"}
-										onMouseEnter={() => {
-											if (isDesktop) setOpenId(id);
-										}}
-										onFocus={() => {
-											if (isDesktop) setOpenId(id);
-										}}
-										onClick={() => setOpenId(isOpen ? null : id)}
+								return (
+									<li
+										key={id}
 										className={cn(
-											"group flex min-h-12 w-full items-center gap-3 rounded-2xl text-left text-base leading-snug font-medium text-muted-foreground transition-colors hover:text-heading aria-expanded:text-heading xl:[@media(min-height:770px)]:w-auto xl:[@media(min-height:770px)]:max-w-[17.5cqw] xl:[@media(min-height:770px)]:gap-[1.04cqw] xl:[@media(min-height:770px)]:text-[1.389cqw]",
-											reversed &&
-												"xl:[@media(min-height:770px)]:flex-row-reverse xl:[@media(min-height:770px)]:text-right",
+											"xl:[@media(min-height:770px)]:absolute",
+											position,
 										)}
 									>
-										<span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-highlight transition-colors group-hover:bg-secondary group-hover:text-secondary-foreground group-aria-expanded:bg-secondary group-aria-expanded:text-secondary-foreground [&>svg]:size-6 xl:[@media(min-height:770px)]:size-[4.17cqw] xl:[@media(min-height:770px)]:rounded-[1.4cqw] xl:[@media(min-height:770px)]:[&>svg]:size-[2.08cqw]">
-											<Icon aria-hidden="true" />
-										</span>
-										{title}
-									</button>
-								</li>
-							);
-						})}
-					</ul>
+										<button
+											id={`${panelId(id)}-botao`}
+											type="button"
+											aria-expanded={isOpen}
+											aria-controls={isDesktop ? panelId(id) : undefined}
+											aria-haspopup={isDesktop ? undefined : "dialog"}
+											onMouseEnter={() => {
+												if (isDesktop) setOpenId(id);
+											}}
+											onFocus={() => {
+												if (isDesktop) setOpenId(id);
+											}}
+											onClick={() => setOpenId(isOpen ? null : id)}
+											className={cn(
+												"group flex min-h-12 w-full items-center gap-3 rounded-2xl text-left text-base leading-snug font-medium text-muted-foreground transition-colors hover:text-heading aria-expanded:text-heading xl:[@media(min-height:770px)]:w-auto xl:[@media(min-height:770px)]:max-w-[17.5cqw] xl:[@media(min-height:770px)]:gap-[1.04cqw] xl:[@media(min-height:770px)]:text-[1.389cqw]",
+												reversed &&
+													"xl:[@media(min-height:770px)]:flex-row-reverse xl:[@media(min-height:770px)]:text-right",
+											)}
+										>
+											<span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-highlight transition-colors group-hover:bg-secondary group-hover:text-secondary-foreground group-aria-expanded:bg-secondary group-aria-expanded:text-secondary-foreground [&>svg]:size-6 xl:[@media(min-height:770px)]:size-[4.17cqw] xl:[@media(min-height:770px)]:rounded-[1.4cqw] xl:[@media(min-height:770px)]:[&>svg]:size-[2.08cqw]">
+												<Icon aria-hidden="true" />
+											</span>
+											{title}
+										</button>
+									</li>
+								);
+							})}
+						</ul>
+						<p className="flex items-center gap-2 text-sm text-muted-foreground xl:[@media(min-height:770px)]:hidden">
+							<InfoIcon aria-hidden="true" className="size-4 shrink-0" />
+							<span>
+								<span className="pointer-coarse:hidden">Clique</span>
+								<span className="hidden pointer-coarse:inline">Toque</span> em
+								um item para ver os detalhes
+							</span>
+						</p>
+					</div>
 
 					{topics.map(({ id, title, icon: Icon, description }) => (
 						<div
