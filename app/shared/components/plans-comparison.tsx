@@ -217,7 +217,7 @@ function PlanColumn({
 			{plan.recommended && (
 				<PlanBadge className="absolute -top-3 left-1/2 z-20 -translate-x-1/2" />
 			)}
-			<div className="sticky top-[var(--plans-sticky-top,0px)] z-10 -mx-5 rounded-t-3xl bg-inherit px-5 pt-5 pb-4 group-data-recommended/plan:bg-brand-blue">
+			<div className="pt-5 pb-4">
 				<PlanSummary plan={plan} />
 			</div>
 			<ul className="contents">

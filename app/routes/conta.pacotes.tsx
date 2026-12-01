@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { useNavigate } from "react-router";
 
 import { AccountPageHeader } from "~/domains/account/components/account-page-header";
@@ -15,10 +14,7 @@ export default function AccountPlans() {
 	const navigate = useNavigate();
 
 	return (
-		<div
-			className="flex flex-col gap-8"
-			style={{ "--plans-sticky-top": "calc(4.75rem + 1px)" } as CSSProperties}
-		>
+		<div className="flex flex-col gap-8">
 			<AccountPageHeader
 				title="Pacotes"
 				description="Veja o que vem em cada pacote e escolha o ideal para a sua próxima consulta."
