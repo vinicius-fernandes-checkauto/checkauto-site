@@ -225,6 +225,7 @@ const statusTones: Partial<Record<string, OrderEventView["tone"]>> = {
 };
 
 function eventTone(event: OrderEvent): OrderEventView["tone"] {
+	if (event.group === "notification") return "email";
 	return (
 		eventTones[event.type] ?? statusTones[event.status_after ?? ""] ?? "neutral"
 	);

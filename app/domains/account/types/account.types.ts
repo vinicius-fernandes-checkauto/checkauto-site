@@ -109,7 +109,7 @@ export type OrderEventView = {
 	group: string;
 	date: string;
 	note: string;
-	tone: "success" | "warning" | "danger" | "neutral";
+	tone: "success" | "warning" | "danger" | "neutral" | "email";
 };
 
 export type OrderPayment = {

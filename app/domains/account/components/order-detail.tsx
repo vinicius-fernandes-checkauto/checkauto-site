@@ -20,6 +20,7 @@ import {
 	ClockIcon,
 	FileTextIcon,
 	LoaderCircleIcon,
+	MailIcon,
 	RefreshCwIcon,
 	XIcon,
 } from "~/shared/components/icons";
@@ -55,6 +56,10 @@ const markers = {
 		className: "bg-destructive text-white shadow-md shadow-destructive/30",
 	},
 	neutral: { icon: null, className: "bg-card border-2 border-brand-blue/25" },
+	email: {
+		icon: MailIcon,
+		className: "bg-secondary text-secondary-foreground",
+	},
 };
 
 function EventMarker({
@@ -76,7 +81,7 @@ function EventMarker({
 			)}
 		>
 			{Icon ? (
-				<Icon className="size-3.5" strokeWidth={3} />
+				<Icon className="size-3.5" strokeWidth={tone === "email" ? 2.5 : 3} />
 			) : (
 				<span className="size-2 rounded-full bg-brand-blue/40" />
 			)}
